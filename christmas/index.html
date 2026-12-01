@@ -44,11 +44,12 @@ h1{font-family:"Cinzel",Georgia,serif;color:var(--gold);font-size:clamp(28px,7vw
 <h2>How to open your free gift</h2>
 <div id="codebox"><div class="code"><span id="code">YOURCODE</span><button type="button" id="copy">Copy</button></div></div>
 <ol class="steps">
-<li>Tap the button below and enter the code at checkout.</li>
-<li>You pay nothing. You get your own unlock code by email.</li>
+<li>Tap the button below. We copy the code for you: paste it in "Add coupon" at checkout.</li>
+<li>The price drops to $0.00. Enter your email and you get your own unlock code.</li>
 <li>Open the book and the game with that unlock code.</li>
 </ol>
-<a class="btn" href="/checkout/">Get my free copy</a>
+<a class="btn" id="claim" href="https://payhip.com/buy?link=cup6q">Get my free copy</a>
+<p class="small" id="ends">Gift ends December 24. After that the book is $14.95.</p>
 </div>
 <a class="alt" href="/trailer/">Watch the trailer</a><a class="alt" href="/read/">Read 3 chapters free</a>
 <p class="small">Each family uses the code once. For purchase by a parent or guardian; kids never make an account and nothing is collected from children. <a href="/privacy/">Privacy for families</a><br>Questions: <a href="mailto:admin@iddas.tech">admin@iddas.tech</a></p>
@@ -65,6 +66,8 @@ h1{font-family:"Cinzel",Georgia,serif;color:var(--gold);font-size:clamp(28px,7vw
  var n=document.getElementById('note');n.textContent='“'+g.message+'”';var s=document.createElement('small');s.textContent='From '+g.name;n.appendChild(s);
  if(g.logo){var f=document.getElementById('from');var i=document.createElement('img');i.src=g.logo;i.alt=g.name;var a=document.createElement('span');a.className='amp';a.textContent='&';f.prepend(a);f.prepend(i)}
  document.getElementById('code').textContent=g.code;
+ document.getElementById('claim').addEventListener('click',function(){try{navigator.clipboard.writeText(g.code)}catch(e){}});
+ if(g.ends){document.getElementById('ends').textContent='Gift ends '+g.ends+'. After that the book is $14.95.'}
  document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(g.code).then(function(){document.getElementById('copy').textContent='Copied'})};
 })();
 </script>
