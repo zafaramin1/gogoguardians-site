@@ -1,7 +1,7 @@
 // One-tap sharing: any element with data-share opens the phone's share sheet (or copies the link on a computer).
 (function () {
   var URL_ = 'https://gogoguardians.com/';
-  var TEXT = 'Gogo Guardians: an illustrated adventure with a riddle game, for ages 8 to 12. The first 3 chapters are free.';
+  var TEXT = 'Gogo Guardians: an illustrated adventure with a riddle game, for ages 7 to 13. The first 3 chapters are free.';
   function toast(msg) {
     var t = document.createElement('div'); t.textContent = msg;
     t.style.cssText = 'position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:99;padding:10px 16px;border-radius:999px;background:#1c1408;color:#f6d27a;border:1px solid #b8862b;font:700 14px system-ui,sans-serif;box-shadow:0 6px 20px #000a';
