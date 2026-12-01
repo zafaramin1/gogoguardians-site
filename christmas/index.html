@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><script src="/count.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Christmas gift - Gogo Guardians</title><meta name="robots" content="noindex">
+<meta property="og:title" content="A Christmas gift for your family: Gogo Guardians"><meta property="og:image" content="https://gogoguardians.com/promo/cover.jpg">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg:#07091e;--ink:#f3e3bd;--gold:#f6d27a;--muted:#b8a985;--line:rgba(246,210,122,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:#07091e radial-gradient(circle at 50% 0%,#1d2150,#07091e 600px) no-repeat;color:var(--ink);font:18px/1.6 Georgia,serif;text-align:center}
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 40px}
+.from{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.from img{max-height:70px;max-width:180px;background:#fff;border-radius:10px;padding:8px}
+.from .amp{color:var(--gold);font-size:28px}
+.from .gogo{background:none;padding:0;max-height:110px}
+.eyebrow{font:700 13px system-ui,sans-serif;letter-spacing:.18em;color:#9fe8c6;text-transform:uppercase;margin:14px 0 4px}
+h1{font-family:"Cinzel",Georgia,serif;color:var(--gold);font-size:clamp(28px,7vw,40px);line-height:1.15;margin:4px 0 12px}
+.note{font-style:italic;font-size:19px;margin:0 auto 18px;max-width:460px}
+.note small{display:block;font-style:normal;color:var(--muted);font:14px system-ui,sans-serif;margin-top:6px}
+.cover{width:190px;height:auto;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.6);margin:8px 0 14px}
+.inside{text-align:left;max-width:440px;margin:0 auto 22px;font:16px/1.55 system-ui,sans-serif;padding-left:20px}
+.inside li{margin:4px 0}
+.card{border:1.5px dashed var(--line);border-radius:16px;padding:20px 16px;margin:10px 0 22px;background:rgba(10,13,36,.6)}
+.card h2{font:800 19px system-ui,sans-serif;color:var(--gold);margin:0 0 12px}
+.steps{text-align:left;max-width:420px;margin:0 auto;font:16px/1.5 system-ui,sans-serif;padding-left:22px}
+.steps li{margin:8px 0}
+.code{display:inline-flex;align-items:center;gap:10px;font:800 22px system-ui,sans-serif;letter-spacing:.08em;color:var(--gold);border:1.5px solid #d4a537;border-radius:12px;padding:8px 10px 8px 16px;margin:4px 0}
+.code button{font:800 14px system-ui;border:0;border-radius:8px;background:#d4a537;color:#0d172b;padding:8px 12px;cursor:pointer}
+.btn{display:block;background:linear-gradient(180deg,#f3cf78,#d29a3a 45%,#a86e1e);color:#1e1202;font:800 19px system-ui,sans-serif;padding:16px 20px;border-radius:14px;text-decoration:none;margin:16px auto 8px;max-width:380px}
+.alt{display:inline-block;color:var(--gold);font:700 16px system-ui,sans-serif;margin:6px 10px}
+.small{color:var(--muted);font:13px/1.5 system-ui,sans-serif;margin-top:26px}
+.small a{color:var(--gold)}
+</style></head><body><div class="wrap">
+<div class="from" id="from"><img class="gogo" src="/christmas/gogo-logo.png" alt="Gogo Guardians"></div>
+<p class="eyebrow">Merry Christmas</p>
+<h1 id="title">A story for your family this Christmas</h1>
+<p class="note" id="note">Merry Christmas. This year our gift to your family is a story to share.</p>
+<img class="cover" src="/promo/cover.jpg" alt="Gogo Guardians book cover" width="1000" height="1600">
+<ul class="inside">
+<li>An illustrated adventure for kids 7 to 13: Alibaba and the Forty Thieves across outer space</li>
+<li>21 chapters and 99 full-color pictures</li>
+<li>A riddle game built into the story: read a chapter, solve riddles, unlock the next world</li>
+<li>Read on a phone, tablet or computer, on up to 3 devices. Nothing to install</li>
+</ul>
+<div class="card">
+<h2>How to open your free gift</h2>
+<div id="codebox"><div class="code"><span id="code">YOURCODE</span><button type="button" id="copy">Copy</button></div></div>
+<ol class="steps">
+<li>Tap the button below and enter the code at checkout.</li>
+<li>You pay nothing. You get your own unlock code by email.</li>
+<li>Open the book and the game with that unlock code.</li>
+</ol>
+<a class="btn" href="/checkout/">Get my free copy</a>
+</div>
+<a class="alt" href="/trailer/">Watch the trailer</a><a class="alt" href="/read/">Read 3 chapters free</a>
+<p class="small">Each family uses the code once. For purchase by a parent or guardian; kids never make an account and nothing is collected from children. <a href="/privacy/">Privacy for families</a><br>Questions: <a href="mailto:admin@iddas.tech">admin@iddas.tech</a></p>
+</div>
+<script>
+(async function(){
+ var k=(new URLSearchParams(location.search).get('from')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'');
+ var all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(function(r){return r.json()})}catch(e){}
+ var g=all[k];
+ var cb=document.getElementById('codebox');
+ if(!g){cb.innerHTML='<p style="font:15px system-ui;margin:0 0 6px">Your gift code comes from the organization that sent you this page.</p>';return}
+ document.title='A Christmas gift from '+g.name+' - Gogo Guardians';
+ document.getElementById('title').textContent='A Christmas gift from '+g.name;
+ var n=document.getElementById('note');n.textContent='“'+g.message+'”';var s=document.createElement('small');s.textContent='From '+g.name;n.appendChild(s);
+ if(g.logo){var f=document.getElementById('from');var i=document.createElement('img');i.src=g.logo;i.alt=g.name;var a=document.createElement('span');a.className='amp';a.textContent='&';f.prepend(a);f.prepend(i)}
+ document.getElementById('code').textContent=g.code;
+ document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(g.code).then(function(){document.getElementById('copy').textContent='Copied'})};
+})();
+</script>
+<script src="/tips.js" defer></script></body></html>
