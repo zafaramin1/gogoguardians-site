@@ -3,13 +3,32 @@
   "name": "Your Company",
   "logo": "",
   "message": "Merry Christmas from all of us. This year our gift to your family is a story to share.",
+  "ends": "December 24",
   "live": false
  },
  "tutorabc": {
   "name": "TutorABC",
-  "logo": "",
+  "logo": "/christmas/logos/tutorabc.svg",
+  "logoBg": "light",
   "message": "Merry Christmas from all of us at TutorABC. This year our gift to your family is a story to share, and a reason to read together.",
   "ends": "December 24",
+  "candle": "",
+  "explore": {
+   "text": "Explore TutorABC's programs for kids and adults",
+   "url": "https://www.tutorabc.com/?s=44668"
+  },
+  "live": true
+ },
+ "slp": {
+  "name": "Student Launch Path",
+  "title": "A Christmas gift from your teacher and Student Launch Path",
+  "tag": "your teacher",
+  "logo": "/christmas/logos/slp.png",
+  "logoBg": "dark",
+  "message": "Merry Christmas. Thank you for learning with us. This story is our gift to your family.",
+  "ends": "December 24",
+  "candle": "",
+  "candleName": "Teacher",
   "live": true
  }
 }
