@@ -2241,5 +2241,6 @@ riddle=function(){const r=orig.apply(this,arguments);try{addNav()}catch(e){}try{
 // Phones: after a wrong answer, bring Gogo's short note under the choices into view inside the riddle card.
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.screen[data-name=trail] .opts'))return;setTimeout(()=>{const f=document.querySelector('.screen[data-name=trail] .fb');const c=document.querySelector('.screen[data-name=trail] .rcard,#rcard');if(f&&c&&c.scrollHeight>c.clientHeight+2){const fr=f.getBoundingClientRect(),cr=c.getBoundingClientRect();if(fr.bottom>cr.bottom)c.scrollBy({top:fr.bottom-cr.bottom+12,behavior:'smooth'})}},350)},true);
 </script>
+<script>/* Direct link to the page-turning book: /play/?open=book */if(/[?&]open=book\b/.test(location.search))addEventListener("load",function(){setTimeout(function(){try{BOOK.open(0)}catch(e){}},400)});</script>
 </body>
 </html>

@@ -29,6 +29,7 @@
   "ends": "December 24",
   "candle": "",
   "candleName": "Teacher",
-  "live": true
+  "live": true,
+  "byJoin": " and "
  }
 }
