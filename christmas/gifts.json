@@ -3,14 +3,12 @@
   "name": "Your Company",
   "logo": "",
   "message": "Merry Christmas from all of us. This year our gift to your family is a story to share.",
-  "code": "SAMPLE-CODE",
   "live": false
  },
  "tutorabc": {
   "name": "TutorABC",
   "logo": "",
   "message": "Merry Christmas from all of us at TutorABC. This year our gift to your family is a story to share, and a reason to read together.",
-  "code": "TUTORABC",
   "ends": "December 24",
   "live": true
  }

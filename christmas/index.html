@@ -28,6 +28,14 @@ h1{font-family:"Cinzel",Georgia,serif;color:var(--gold);font-size:clamp(28px,7vw
 .alt{display:inline-block;color:var(--gold);font:700 16px system-ui,sans-serif;margin:6px 10px}
 .small{color:var(--muted);font:13px/1.5 system-ui,sans-serif;margin-top:26px}
 .small a{color:var(--gold)}
+form{max-width:400px;margin:0 auto}
+#em{width:100%;padding:14px;border-radius:12px;border:1.5px solid #9a6a1c;background:#0a0d24;color:var(--ink);font:600 17px system-ui,sans-serif}
+.ok{display:flex;gap:10px;align-items:flex-start;text-align:left;font:14px/1.45 system-ui,sans-serif;margin:12px 2px 0;color:var(--ink)}
+.ok input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#d4a537}
+button.btn{border:0;width:100%;cursor:pointer}
+button.btn:disabled{opacity:.6}
+.msg{min-height:1.2em;font:15px system-ui,sans-serif;margin:6px 0 0}
+.msg.err{color:#ff9aa5}
 </style></head><body><div class="wrap">
 <div class="from" id="from"><img class="gogo" src="/christmas/gogo-logo.png" alt="Gogo Guardians"></div>
 <p class="eyebrow">Merry Christmas</p>
@@ -40,35 +48,54 @@ h1{font-family:"Cinzel",Georgia,serif;color:var(--gold);font-size:clamp(28px,7vw
 <li>A riddle game built into the story: read a chapter, solve riddles, unlock the next world</li>
 <li>Read on a phone, tablet or computer, on up to 3 devices. Nothing to install</li>
 </ul>
-<div class="card">
-<h2>How to open your free gift</h2>
-<div id="codebox"><div class="code"><span id="code">YOURCODE</span><button type="button" id="copy">Copy</button></div></div>
-<ol class="steps">
-<li>Tap the button below. We copy the code for you: paste it in "Add coupon" at checkout.</li>
-<li>The price drops to $0.00. Enter your email.</li>
-<li>Payhip then shows a "Download now" button. Nothing gets installed: this is your unlock. Your own unlock code (the License Key, like GOGO-XXXX-XXXX) is in the receipt Payhip emails you. Enter it in the game to open the whole book.</li>
-</ol>
-<a class="btn" id="claim" href="https://payhip.com/buy?link=cup6q">Get my free copy</a>
-<p class="small" id="ends">Gift ends December 24. After that the book is $14.95.</p>
+<div class="card" id="card">
+<h2 id="cardh">Get your free copy</h2>
+<form id="f" novalidate>
+<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Parent's email" aria-label="Parent's email" required>
+<label class="ok"><input id="cs" type="checkbox"> I am a parent or guardian, and I agree to get my gift code by email.</label>
+<button class="btn" type="submit" id="go">Get my book</button>
+<p class="msg" id="msg" aria-live="polite"></p>
+</form>
+<div id="done" hidden>
+<p style="font:16px system-ui;margin:0 0 6px">Your own unlock code:</p>
+<div class="code"><span id="key"></span><button type="button" id="copy">Copy</button></div>
+<a class="btn" id="open" href="/gift/">Open my book</a>
+<p class="small" style="margin-top:8px">We also emailed it to you. The code opens the book and the game on up to 3 of your devices, so keep it.</p>
+</div>
+<p class="small" id="ends">Gift ends December 24.</p>
 </div>
 <a class="alt" href="/trailer/">Watch the trailer</a><a class="alt" href="/read/">Read 3 chapters free</a>
-<p class="small">Each family uses the code once. For purchase by a parent or guardian; kids never make an account and nothing is collected from children. <a href="/privacy/">Privacy for families</a><br>Trouble claiming? Write to <a href="mailto:gifts@gogoguardians.com">gifts@gogoguardians.com</a> and we will send you your code.</p>
+<p class="small">One gift per email. Kids never make an account and nothing is collected from children. <a href="/privacy/">Privacy for families</a><br>Trouble claiming? Write to <a href="mailto:gifts@gogoguardians.com">gifts@gogoguardians.com</a> and we will help.</p>
 </div>
 <script>
+const GS='https://script.google.com/macros/s/AKfycbwqA1VJG6I0bxBLmsr0cd_okIm-n9G5QW_BHgnLbP3xryLFGm_Zb5sAnifrgrNFGIWGjg/exec';
+const $=id=>document.getElementById(id);
+function dev(){try{let d=localStorage.getItem('gg_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('gg_dev',d)}return d}catch(e){return 'x'+Date.now()}}
+const k=(new URLSearchParams(location.search).get('from')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'');
+let g=null;
+function show(key){$('key').textContent=key;$('open').href='/gift/?code='+encodeURIComponent(key);$('f').hidden=true;$('done').hidden=false;$('cardh').textContent='Your gift is ready';$('copy').onclick=function(){try{navigator.clipboard.writeText(key);$('copy').textContent='Copied'}catch(e){}}}
 (async function(){
- var k=(new URLSearchParams(location.search).get('from')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'');
- var all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(function(r){return r.json()})}catch(e){}
- var g=all[k];
- var cb=document.getElementById('codebox');
- if(!g){cb.innerHTML='<p style="font:15px system-ui;margin:0 0 6px">Your gift code comes from the organization that sent you this page.</p>';return}
+ let all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
+ g=all[k];
+ if(!g||!g.live){$('f').innerHTML='<p style="font:15px system-ui;margin:0">This gift comes through the organization that sent you this page. Please use the link they shared.</p>';return}
  document.title='A Christmas gift from '+g.name+' - Gogo Guardians';
- document.getElementById('title').textContent='A Christmas gift from '+g.name;
- var n=document.getElementById('note');n.textContent='“'+g.message+'”';var s=document.createElement('small');s.textContent='From '+g.name;n.appendChild(s);
- if(g.logo){var f=document.getElementById('from');var i=document.createElement('img');i.src=g.logo;i.alt=g.name;var a=document.createElement('span');a.className='amp';a.textContent='&';f.prepend(a);f.prepend(i)}
- document.getElementById('code').textContent=g.code;
- document.getElementById('claim').addEventListener('click',function(){try{navigator.clipboard.writeText(g.code)}catch(e){}});
- if(g.ends){document.getElementById('ends').textContent='Gift ends '+g.ends+'. After that the book is $14.95.'}
- document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(g.code).then(function(){document.getElementById('copy').textContent='Copied'})};
+ $('title').textContent='A Christmas gift from '+g.name;
+ const n=$('note');n.textContent='“'+g.message+'”';const sm=document.createElement('small');sm.textContent='From '+g.name;n.appendChild(sm);
+ if(g.logo){const f=$('from'),im=document.createElement('img');im.src=g.logo;im.alt=g.name;const a=document.createElement('span');a.className='amp';a.textContent='&';f.prepend(a);f.prepend(im)}
+ if(g.ends)$('ends').textContent='Gift ends '+g.ends+'.';
+ try{const saved=localStorage.getItem('gg_gift_'+k);if(saved)show(saved)}catch(e){}
 })();
+$('f').onsubmit=async function(e){
+ e.preventDefault();if(!g)return;
+ const em=$('em').value.trim(),m=$('msg');m.className='msg err';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent='Please enter a valid email.';return}
+ if(!$('cs').checked){m.textContent='Please tick the box to agree.';return}
+ $('go').disabled=true;m.className='msg';m.textContent='Wrapping your gift...';
+ let j;try{j=await fetch(GS+'?claim='+encodeURIComponent(k)+'&email='+encodeURIComponent(em)+'&consent=1&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(x){j={ok:false,why:'net'}}
+ $('go').disabled=false;
+ if(j.ok){try{localStorage.setItem('gg_gift_'+k,j.key)}catch(x){}m.textContent='';show(j.key);return}
+ m.className='msg err';
+ m.textContent=j.why==='closed'?'This gift ended on '+(g.ends||'its closing date')+'. Thank you for your interest!':j.why==='email'?'Please check your email address and try again.':j.why==='busy'?'Lots of families are claiming right now. Please try again in a few minutes.':j.why==='noorg'?'This gift is not open right now. Please use the link the organization shared.':'We could not reach our server. Please try again in a minute, or write to gifts@gogoguardians.com.';
+};
 </script>
 <script src="/tips.js" defer></script></body></html>
