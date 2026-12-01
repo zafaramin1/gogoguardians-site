@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/count.js"></script>
+<head><script>/* The page-turning book is the reader now. /read/?scroll=1 keeps the old scrolling page. */(function(){var q=new URLSearchParams(location.search);if(q.has("scroll"))return;var c=q.get("code");location.replace(c?"/gift/?code="+encodeURIComponent(c)+"&go=book":"/play/?open=book")})();</script><script src="/count.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/img/pose_happy.jpg">
