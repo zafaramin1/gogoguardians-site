@@ -170,7 +170,7 @@ const Q=new URLSearchParams(location.search);
 function dev(){try{let d=localStorage.getItem('gg_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('gg_dev',d)}return d}catch(e){return 'x'+Date.now()}}
 const k=(Q.get('from')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'');
 // Optional giver's name, e.g. ?from=tutorabc&by=Rodney%20Miles (shown as text only)
-const by=(Q.get('by')||'').replace(/[<>{}\[\]\\\/@#$%^*=_|~`"]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+let by=(Q.get('by')||'').replace(/[<>{}\[\]\\\/@#$%^*=_|~`"]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
 let g=null;
 // If the family came from a Candle, "Back to your Candle" returns to that exact Candle.
 let ref='';try{ref=sessionStorage.getItem('gg_ref_'+k)||'';if(!ref&&/candleme|iddas\.tech/i.test(document.referrer)){ref=document.referrer;sessionStorage.setItem('gg_ref_'+k,ref)}}catch(e){}
@@ -183,9 +183,10 @@ $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn'
  let all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
  g=all[k];
  if(!g||!g.live){$('note').textContent='This gift comes through the organization that sent it to you. Please use the link they shared.';$('before').classList.add('hidden');return}
+ let signer='';if(!by&&g.by){by=g.by;signer=g.byTitle||''}
  const t=by?('A Christmas gift from '+by+(g.byJoin?g.byJoin:' at ')+g.name):(g.title||('A Christmas gift from '+g.name));
  document.title=t+' - Gogo Guardians';$('title').textContent=t;
- if(g.message){const n=$('note');n.textContent='“'+g.message+'”';if(by){const sm=document.createElement('small');sm.textContent='From '+by+', '+g.name;n.appendChild(sm)}}
+ if(g.message){const n=$('note');n.textContent='“'+g.message+'”';if(by){const sm=document.createElement('small');sm.textContent='From '+by+', '+(signer?signer+', ':'')+g.name;n.appendChild(sm)}}
  if(g.logo){const o=$('orglogo'),oi=document.createElement('img');oi.src=g.logo;oi.alt=g.name;o.appendChild(oi);if(g.logoBg!=='dark')o.classList.add('light');o.classList.remove('hidden')}
  const tag=$('tag');tag.innerHTML='';
  if(g.logo){const im=document.createElement('img');im.src=g.logo;im.alt=g.name;tag.appendChild(im)}
