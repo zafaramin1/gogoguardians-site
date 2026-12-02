@@ -1,0 +1,290 @@
+<!doctype html><html lang="en"><head><script src="/count.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Christmas gift - Gogo Guardians</title><meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="A Christmas gift for your family"><meta property="og:image" content="https://gogoguardians.com/promo/cover.jpg">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--ink:#e8ebf0;--silver:#d7dce4;--silver2:#9aa3b0;--muted:#a3abb7;--red:#d01f3c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#08080b radial-gradient(ellipse at 50% 0%,#2a0a12 0%,#0e0a0e 50%,#08080b 100%) no-repeat;color:var(--ink);font:18px/1.6 Georgia,serif;text-align:center;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 20%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 40% 70%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 10% 85%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 45%,#fff4 50%,transparent 51%);background-size:300px 300px;animation:fall 18s linear infinite;opacity:.55}
+@keyframes fall{to{background-position:0 300px,40px 300px,-30px 300px,20px 300px,0 300px,-20px 300px}}
+.wrap{position:relative;max-width:540px;margin:0 auto;padding:24px 16px 40px}
+.orglogo{display:inline-block;margin:0 0 14px;padding:10px 18px;border-radius:14px}
+.orglogo img{display:block;height:40px;width:auto;max-width:220px;object-fit:contain}
+.orglogo.light{background:#f7f8fa;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.eyebrow{font:800 14px system-ui,sans-serif;letter-spacing:.26em;color:var(--red);text-transform:uppercase;margin:0 0 6px;text-shadow:0 0 18px rgba(208,31,60,.45)}
+h1{font-family:"Cinzel",Georgia,serif;font-size:clamp(26px,7vw,38px);line-height:1.15;margin:0 0 10px;background:linear-gradient(180deg,#fff 0%,#e3e7ee 45%,#9aa3b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{font-style:italic;font-size:18px;margin:0 auto 6px;max-width:440px;color:var(--silver)}
+.note small{display:block;font-style:normal;font:14px system-ui,sans-serif;color:var(--muted);margin-top:6px}
+/* the gift: an SVG render. Gold paper and red ribbon over a red box. Peel-off unwrap (test copy) */
+.stage{position:relative;width:min(300px,86vw);aspect-ratio:300/255;margin:14px auto 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2}
+.cover{z-index:1}
+#bow,#boxlid,.cl,.sd{transform-box:fill-box;transform-origin:50% 50%}
+.tag{position:absolute;right:-8px;top:52%;z-index:5;background:#f7f8fa;color:#2b2f36;border-radius:8px;padding:8px 10px 7px;font:700 12px/1.25 system-ui,sans-serif;transform:rotate(7deg);box-shadow:0 8px 20px rgba(0,0,0,.5);max-width:150px;transition:transform .6s ease-in,opacity .5s}
+.tag img{display:block;height:28px;width:auto;max-width:124px;object-fit:contain;margin:0 auto 4px}
+.tag.dark{background:#1c1c22;color:var(--silver)}
+.tagoff .tag{transform:translate(70px,90px) rotate(50deg);opacity:0}
+.cover{position:absolute;left:50%;bottom:9%;width:46%;margin-left:-23%;height:auto;border-radius:8px;opacity:0;transform:translateY(40px) scale(.6);transition:transform 1s cubic-bezier(.2,1.15,.3,1),opacity .5s,box-shadow 1s .4s}
+.open .cover{opacity:1;transform:none;box-shadow:0 0 70px rgba(255,236,190,.35),0 18px 40px rgba(0,0,0,.6);z-index:3}
+.open #box,.open #shadow,.open #inner{animation:fadeout .7s .35s forwards}
+@keyframes fadeout{to{opacity:0}}
+.stage.open{cursor:default}
+.tapnote{font:600 14px system-ui,sans-serif;color:var(--muted);margin:2px 0 0;transition:opacity .4s}
+.rm #wrapping,.rm #boxlid,.rm .tag{opacity:0;transition:opacity .45s}
+.rm .cover{transform:none;transition:opacity .5s}
+.done-instant #wrapping,.done-instant #boxlid,.done-instant .tag{display:none}
+.done-instant .cover,.done-instant #box,.done-instant #shadow,.done-instant #inner{transition:none!important;animation-duration:.01s!important;animation-delay:0s!important}
+.story{font-size:17px;max-width:440px;margin:12px auto 4px;color:var(--silver)}
+.story b{color:#fff}
+.btn{display:block;width:100%;max-width:380px;margin:16px auto 6px;border:0;cursor:pointer;background:linear-gradient(180deg,#fbfcfd 0%,#d9dee6 45%,#a9b1bd 100%);color:#16181d;font:800 19px system-ui,sans-serif;padding:16px 20px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(220,226,235,.14),inset 0 1px 0 #fff}
+.btn.red{background:linear-gradient(180deg,#e0334f,#b3122b 55%,#8a0b20);color:#fff;box-shadow:0 10px 30px rgba(208,31,60,.3)}
+.btn.ghost{background:transparent;color:var(--silver);border:1.5px solid var(--silver2);box-shadow:none;font-size:17px}
+.btn:disabled{opacity:.6}
+.hidden{display:none!important}
+.reveal{animation:up .8s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.inside{text-align:left;max-width:420px;margin:10px auto 6px;font:16px/1.55 system-ui,sans-serif;padding-left:20px;color:var(--silver)}
+.inside li{margin:4px 0}
+.card{border:1px solid rgba(215,220,228,.28);border-radius:18px;padding:20px 16px;margin:16px 0 6px;background:rgba(22,22,28,.72);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.card h2{font:800 19px system-ui,sans-serif;color:#fff;margin:0 0 12px}
+form{max-width:400px;margin:0 auto}
+input[type=email],input[type=text]{width:100%;padding:14px;border-radius:12px;border:1.5px solid #5d6470;background:#101015;color:var(--ink);font:600 17px system-ui,sans-serif}
+.ok{display:flex;gap:10px;align-items:flex-start;text-align:left;font:14px/1.45 system-ui,sans-serif;margin:12px 2px 0;color:var(--silver)}
+.ok input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#c9ced6}
+.msg{min-height:1.2em;font:15px system-ui,sans-serif;margin:6px 0 0}
+.msg.err{color:#ff9aa5}
+.code{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:800 clamp(17px,5.2vw,22px) system-ui,sans-serif;letter-spacing:.06em;color:#fff;border:1.5px solid var(--silver2);border-radius:12px;padding:8px 10px 8px 16px;margin:4px 0}
+.code button{font:800 14px system-ui;border:0;border-radius:8px;background:#d9dee6;color:#16181d;padding:8px 12px;cursor:pointer}
+.film{max-width:380px;margin:14px auto 0}
+.film video{width:100%;border-radius:12px;background:#000;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.explore{display:inline-block;margin-top:10px;color:var(--silver);font:700 16px system-ui,sans-serif}
+.small{color:var(--muted);font:13px/1.5 system-ui,sans-serif;margin-top:22px}
+.small a{color:var(--silver)}
+.giver{margin-top:26px;font:14px system-ui,sans-serif;color:var(--muted)}
+.giver button.link{background:none;border:0;color:var(--silver);font:700 14px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.giver .row{display:flex;gap:8px;max-width:400px;margin:10px auto 0}
+.giver .row button{border:0;border-radius:12px;background:#d9dee6;color:#16181d;font:800 15px system-ui;padding:0 14px;cursor:pointer}
+.gogo{width:110px;height:auto;margin:26px auto 0;display:block;opacity:.85}
+@media (prefers-reduced-motion:reduce){.snow{animation:none}}
+</style></head><body><div class="snow" aria-hidden="true"></div><div class="wrap">
+<div class="orglogo hidden" id="orglogo"></div>
+<p class="eyebrow">Merry Christmas</p>
+<h1 id="title">A Christmas gift for your family</h1>
+<p class="note" id="note"></p>
+
+<div class="stage" id="stage" role="img" aria-label="A gold Christmas gift box with a red satin ribbon">
+<img class="cover" id="cover" src="/promo/cover.jpg" alt="Gogo Guardians book cover" width="1000" height="1600">
+<svg viewBox="0 45 300 255" aria-hidden="true">
+<defs>
+ <linearGradient id="pGold" gradientUnits="userSpaceOnUse" x1="52" y1="0" x2="248" y2="0"><stop offset="0" stop-color="#7a4b0e"/><stop offset=".12" stop-color="#c8902c"/><stop offset=".3" stop-color="#f7dc8e"/><stop offset=".42" stop-color="#fff4cf"/><stop offset=".55" stop-color="#e2b04e"/><stop offset=".78" stop-color="#b47a20"/><stop offset="1" stop-color="#6a400c"/></linearGradient>
+ <linearGradient id="pGoldL" gradientUnits="userSpaceOnUse" x1="38" y1="0" x2="262" y2="0"><stop offset="0" stop-color="#7a4b0e"/><stop offset=".12" stop-color="#c8902c"/><stop offset=".3" stop-color="#f7dc8e"/><stop offset=".42" stop-color="#fff4cf"/><stop offset=".55" stop-color="#e2b04e"/><stop offset=".78" stop-color="#b47a20"/><stop offset="1" stop-color="#6a400c"/></linearGradient>
+ <linearGradient id="pShade" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="278"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="pTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#e9bd5c"/><stop offset="1" stop-color="#a86f1c"/></linearGradient>
+ <linearGradient id="bRed" gradientUnits="userSpaceOnUse" x1="52" y1="0" x2="248" y2="0"><stop offset="0" stop-color="#3e000c"/><stop offset=".15" stop-color="#7e0a20"/><stop offset=".4" stop-color="#c01d3a"/><stop offset=".5" stop-color="#d9405a"/><stop offset=".7" stop-color="#9c1029"/><stop offset="1" stop-color="#4a000e"/></linearGradient>
+ <linearGradient id="bRedL" gradientUnits="userSpaceOnUse" x1="38" y1="0" x2="262" y2="0"><stop offset="0" stop-color="#3e000c"/><stop offset=".15" stop-color="#7e0a20"/><stop offset=".4" stop-color="#c01d3a"/><stop offset=".5" stop-color="#d9405a"/><stop offset=".7" stop-color="#9c1029"/><stop offset="1" stop-color="#4a000e"/></linearGradient>
+ <linearGradient id="bTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2536b"/><stop offset=".5" stop-color="#a8152e"/><stop offset="1" stop-color="#5a0012"/></linearGradient>
+ <linearGradient id="trim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a14"/><stop offset=".4" stop-color="#fff0c0"/><stop offset=".6" stop-color="#e2b04e"/><stop offset="1" stop-color="#7a4b0e"/></linearGradient>
+ <linearGradient id="silverT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e3e7ee"/><stop offset="1" stop-color="#9aa3b0"/></linearGradient>
+ <linearGradient id="curlV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5418"/><stop offset=".3" stop-color="#fff7de"/><stop offset=".55" stop-color="#f1dfae"/><stop offset="1" stop-color="#8f6a28"/></linearGradient>
+ <linearGradient id="curlH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5418"/><stop offset=".3" stop-color="#fff7de"/><stop offset=".55" stop-color="#f1dfae"/><stop offset="1" stop-color="#8f6a28"/></linearGradient>
+ <linearGradient id="sdDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sdUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sdLeft" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sdRight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+ <linearGradient id="rV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a0010"/><stop offset=".25" stop-color="#9b0d26"/><stop offset=".48" stop-color="#e8506a"/><stop offset=".56" stop-color="#c41a37"/><stop offset=".8" stop-color="#8a0a20"/><stop offset="1" stop-color="#46000e"/></linearGradient>
+ <linearGradient id="rH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a0012"/><stop offset=".45" stop-color="#d23350"/><stop offset=".6" stop-color="#a6122c"/><stop offset="1" stop-color="#4a000e"/></linearGradient>
+ <radialGradient id="rLoop" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#ff7d92"/><stop offset=".35" stop-color="#cf1f3c"/><stop offset=".8" stop-color="#7d0a1d"/><stop offset="1" stop-color="#4a000e"/></radialGradient>
+ <radialGradient id="rKnot" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a9c"/><stop offset=".5" stop-color="#c41a37"/><stop offset="1" stop-color="#5a0012"/></radialGradient>
+ <radialGradient id="inside" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#3a2a12"/><stop offset="1" stop-color="#120c06"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse id="shadow" cx="150" cy="284" rx="112" ry="11" fill="#000" opacity=".6" filter="url(#blur)"/>
+<rect id="inner" x="54" y="128" width="192" height="22" rx="3" fill="url(#inside)"/>
+<g id="box">
+ <rect x="52" y="140" width="196" height="138" rx="3" fill="url(#bRed)"/>
+ <rect x="52" y="140" width="196" height="138" rx="3" fill="url(#pShade)"/>
+ <text x="150" y="226" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="19" font-weight="700" fill="url(#silverT)" letter-spacing="1">Merry Christmas</text>
+</g>
+<g id="boxlid">
+ <path d="M58 96 L242 96 L262 116 L38 116 Z" fill="url(#bTop)"/>
+ <rect x="38" y="116" width="224" height="32" rx="3" fill="url(#bRedL)"/>
+ <rect x="38" y="116" width="224" height="32" rx="3" fill="url(#pShade)"/>
+ <rect x="38" y="144" width="224" height="3" fill="url(#trim)"/>
+ <rect x="38" y="116" width="224" height="2" fill="url(#trim)" opacity=".8"/>
+</g>
+<g id="wrapping">
+<g class="pp" id="s0"><g class="sheet"><rect x="52" y="148" width="49.6" height="130" fill="url(#pGold)"/><rect x="52" y="148" width="49.6" height="130" fill="url(#pShade)"/><path d="M52 178 l49.6 14" stroke="#fff6d8" stroke-opacity=".25" stroke-width="1.2"/></g><rect class="sd" x="52" y="148" width="49" height="12" fill="url(#sdDown)" opacity="0"/><rect class="cl" x="52" y="138" width="49" height="20" rx="10" fill="url(#curlV)" opacity="0"/></g>
+<g class="pp" id="s1"><g class="sheet"><rect x="101" y="148" width="49.6" height="130" fill="url(#pGold)"/><rect x="101" y="148" width="49.6" height="130" fill="url(#pShade)"/><path d="M101 201 l49.6 5" stroke="#fff6d8" stroke-opacity=".25" stroke-width="1.2"/></g><rect class="sd" x="101" y="148" width="49" height="12" fill="url(#sdDown)" opacity="0"/><rect class="cl" x="101" y="138" width="49" height="20" rx="10" fill="url(#curlV)" opacity="0"/></g>
+<g class="pp" id="s2"><g class="sheet"><rect x="150" y="148" width="49.6" height="130" fill="url(#pGold)"/><rect x="150" y="148" width="49.6" height="130" fill="url(#pShade)"/><path d="M150 224 l49.6 -4" stroke="#fff6d8" stroke-opacity=".25" stroke-width="1.2"/></g><rect class="sd" x="150" y="148" width="49" height="12" fill="url(#sdDown)" opacity="0"/><rect class="cl" x="150" y="138" width="49" height="20" rx="10" fill="url(#curlV)" opacity="0"/></g>
+<g class="pp" id="s3"><g class="sheet"><rect x="199" y="148" width="49.6" height="130" fill="url(#pGold)"/><rect x="199" y="148" width="49.6" height="130" fill="url(#pShade)"/><path d="M199 247 l49.6 -13" stroke="#fff6d8" stroke-opacity=".25" stroke-width="1.2"/></g><rect class="sd" x="199" y="148" width="49" height="12" fill="url(#sdDown)" opacity="0"/><rect class="cl" x="199" y="138" width="49" height="20" rx="10" fill="url(#curlV)" opacity="0"/></g>
+<g class="pp" id="lidp"><g class="sheet"><path d="M58 96 L242 96 L262 116 L38 116 Z" fill="url(#pTop)"/><rect x="38" y="116" width="224" height="32" rx="3" fill="url(#pGoldL)"/><rect x="38" y="116" width="224" height="32" rx="3" fill="url(#pShade)"/></g><rect class="sd" x="19" y="96" width="12" height="52" fill="url(#sdLeft)" opacity="0"/><rect class="cl" x="28" y="96" width="20" height="52" rx="10" fill="url(#curlH)" opacity="0"/></g>
+<g id="ribbon">
+ <path d="M136 96 L164 96 L167 116 L133 116 Z" fill="url(#rH)"/>
+ <path d="M50 103 L250 103 L254 109 L46 109 Z" fill="url(#rH)" opacity=".95"/>
+ <rect x="133" y="116" width="34" height="32" fill="url(#rV)"/>
+ <rect x="135" y="148" width="30" height="130" fill="url(#rV)"/>
+</g>
+<g id="bow">
+ <path d="M146 104 C128 120 118 140 112 160 L124 158 C130 140 138 124 150 108 Z" fill="url(#rV)"/>
+ <path d="M154 104 C172 120 182 140 188 160 L176 158 C170 140 162 124 150 108 Z" fill="url(#rV)"/>
+ <path d="M150 102 C120 58 74 60 82 88 C88 108 124 110 150 102 Z" fill="url(#rLoop)"/>
+ <path d="M150 102 C180 58 226 60 218 88 C212 108 176 110 150 102 Z" fill="url(#rLoop)"/>
+ <path d="M147 100 C126 74 98 72 96 84" stroke="#ff9aab" stroke-opacity=".55" stroke-width="2" fill="none"/>
+ <path d="M153 100 C174 74 202 72 204 84" stroke="#ff9aab" stroke-opacity=".45" stroke-width="2" fill="none"/>
+ <ellipse cx="150" cy="101" rx="13" ry="11" fill="url(#rKnot)"/>
+</g>
+</g>
+</svg>
+<div class="tag" id="tag"><span>For you</span></div>
+</div>
+
+<p class="tapnote" id="tapnote">Tap the box to unwrap it, piece by piece</p>
+<div id="before">
+<p class="story">Inside is <b>Gogo Guardians</b>: an illustrated adventure about Gogo, a magic phone, and the Guardians, who travel with Alibaba and the Forty Thieves across outer space. A riddle game is built into the story. For ages 7 to 13.</p>
+<button class="btn red" type="button" id="unwrap">Unwrap your gift</button>
+</div>
+
+<div id="after" class="hidden">
+<ul class="inside">
+<li>The whole illustrated book, with pages you turn, and 99 full-color pictures</li>
+<li>A riddle game in every chapter that unlocks the next world</li>
+<li>Read on a phone, tablet or computer, on up to 3 devices. Nothing to install</li>
+</ul>
+<div class="card" id="card">
+<h2 id="cardh">Where should we send your gift?</h2>
+<form id="f" novalidate>
+<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Parent's email" aria-label="Parent's email" required>
+<label class="ok"><input id="cs" type="checkbox"> I am a parent or guardian, and I agree to get my gift code by email.</label>
+<button class="btn red" type="submit" id="go">Get my book</button>
+<p class="msg" id="msg" aria-live="polite"></p>
+</form>
+<div id="done" class="hidden">
+<p style="font:16px system-ui;margin:0 0 6px;color:var(--silver)">Your own unlock code:</p>
+<div class="code"><span id="key"></span><button type="button" id="copy">Copy</button></div>
+<button class="btn" type="button" id="trailerbtn">Get a sneak peek: watch the 1-minute trailer</button>
+<div class="film hidden" id="film"><video id="vid" src="/promo/trailer-film.mp4" poster="/promo/cover.jpg" controls playsinline preload="none"></video></div>
+<a class="btn red" id="open" href="/gift/">Open my book</a>
+<a class="btn ghost hidden" id="back" href="#">Back to your Candle</a>
+<a class="explore hidden" id="explore" href="#" target="_blank" rel="noopener"></a>
+<p class="small" style="margin-top:10px">We also emailed it to you. The code opens the book and the game on up to 3 of your devices, so keep it.</p>
+</div>
+<p class="small" id="ends">Gift ends December 24.</p>
+</div>
+</div>
+
+<div class="giver hidden" id="giver">
+<button class="link" type="button" id="givebtn">Giving this gift? Add your name to it</button>
+<div id="giveform" class="hidden">
+<div class="row"><input id="gname" type="text" maxlength="40" placeholder="Your name, e.g. Rodney Miles and Sam" aria-label="Your name"><button type="button" id="gmake">Make my link</button></div>
+<p class="small" id="glink" style="margin-top:8px"></p>
+</div>
+</div>
+
+<img class="gogo" src="/christmas/gogo-logo.png" alt="Gogo Guardians">
+<p class="small">One gift per email. Kids never make an account and nothing is collected from children. <a href="/privacy/">Privacy for families</a><br>Trouble claiming? Write to <a href="mailto:gifts@gogoguardians.com">gifts@gogoguardians.com</a> and we will help.</p>
+</div>
+<script>
+const GS='https://script.google.com/macros/s/AKfycbwqA1VJG6I0bxBLmsr0cd_okIm-n9G5QW_BHgnLbP3xryLFGm_Zb5sAnifrgrNFGIWGjg/exec';
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search);
+function dev(){try{let d=localStorage.getItem('gg_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('gg_dev',d)}return d}catch(e){return 'x'+Date.now()}}
+const k=(Q.get('from')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'');
+// Optional giver's name, e.g. ?from=tutorabc&by=Rodney%20Miles (shown as text only)
+let by=(Q.get('by')||'').replace(/[<>{}\[\]\\\/@#$%^*=_|~`"]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+let g=null;
+// Optional recipient's first name, e.g. &to=Ron: the greeting reads "Merry Christmas, Ron"
+const to=(Q.get('to')||'').replace(/[^A-Za-z .'-]/g,'').replace(/\s+/g,' ').trim().slice(0,30);
+if(to){try{document.querySelector('.eyebrow').textContent='Merry Christmas, '+to}catch(e){}}
+// If the family came from a Candle, "Back to your Candle" returns to that exact Candle.
+let ref='';try{ref=sessionStorage.getItem('gg_ref_'+k)||'';if(!ref&&/candleme|iddas\.tech/i.test(document.referrer)){ref=document.referrer;sessionStorage.setItem('gg_ref_'+k,ref)}}catch(e){}
+let saved='';
+// Peel-off unwrap: ribbon slides off, bow lifts, paper peels back in curling strips, lid lifts, book rises.
+const RM=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!Element.prototype.animate;
+const SVGEL=document.querySelector('#stage svg');
+const P={lidp:{x:38,y:96,w:224,h:52,hz:true}};for(let i=0;i<4;i++)P['s'+i]={x:52+49*i,y:148,w:49,h:130};
+const ORDER=['lidp','s0','s1','s2','s3'];const PEEL=560,EASE='cubic-bezier(.45,.05,.4,1)';
+let ribbonOff=false,opening=false;const gone=new Set();
+function offRibbon(){if(ribbonOff)return false;ribbonOff=true;$('stage').classList.add('tagoff');
+ $('bow').animate([{transform:'none',opacity:1},{transform:'translate(0px,-26px) scale(1.06)',opacity:1,offset:.35},{transform:'translate(46px,-190px) rotate(28deg) scale(.9)',opacity:0}],{duration:600,easing:'cubic-bezier(.3,.6,.4,1)',fill:'forwards'});
+ $('ribbon').animate([{transform:'none',opacity:1},{transform:'translate(0px,18px)',opacity:1,offset:.4},{transform:'translate(0px,150px)',opacity:0}],{duration:520,delay:90,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'});
+ return true}
+function peel(id,from,delay){if(gone.has(id))return;gone.add(id);const p=P[id],g=$(id),sh=g.querySelector('.sheet'),cl=g.querySelector('.cl'),sd=g.querySelector('.sd');
+ const o={duration:PEEL,delay:delay||0,easing:EASE,fill:'forwards'};let A,B,move0,move1;
+ if(p.hz){const L=from!=='r',ax=L?p.x+p.w:p.x;A=`translate(${ax}px,0px) scale(1,1) translate(${-ax}px,0px)`;B=`translate(${ax}px,0px) scale(0.001,1) translate(${-ax}px,0px)`;
+  move0=L?0:p.w;move1=L?p.w:0;sd.setAttribute('fill',L?'url(#sdLeft)':'url(#sdRight)');sd.setAttribute('x',L?p.x-22:p.x+10);
+  var tr=v=>`translate(${v}px,0px)`;var sc=s=>`scale(${s},1)`}
+ else{const U=from!=='t',ay=U?p.y:p.y+p.h;A=`translate(0px,${ay}px) scale(1,1) translate(0px,${-ay}px)`;B=`translate(0px,${ay}px) scale(1,0.001) translate(0px,${-ay}px)`;
+  move0=U?p.h:0;move1=U?0:p.h;sd.setAttribute('fill',U?'url(#sdDown)':'url(#sdUp)');sd.setAttribute('y',U?p.y+10:p.y-22);
+  var tr=v=>`translate(0px,${v}px)`;var sc=s=>`scale(1,${s})`}
+ sh.animate([{transform:A,opacity:1},{transform:B,opacity:1,offset:.96},{transform:B,opacity:0}],o);
+ const k=[{transform:tr(move0)+' '+sc(.35),opacity:0},{transform:tr(move0+(move1-move0)*.12)+' '+sc(.7),opacity:1,offset:.12},{transform:tr(move1)+' '+sc(1.15),opacity:1,offset:.88},{transform:tr(move1)+' '+sc(1.15),opacity:0}];
+ cl.animate(k,o);sd.animate(k.map((f,i)=>Object.assign({},f,{opacity:i===0||i===3?0:.9})),o)}
+function lidLift(){$('boxlid').animate([{transform:'none',opacity:1},{transform:'translate(-4px,-40px) rotate(-7deg)',opacity:1,offset:.45},{transform:'translate(-40px,-160px) rotate(-22deg)',opacity:0}],{duration:650,easing:'cubic-bezier(.3,.6,.4,1)',fill:'forwards'})}
+function finish(){if(opening)return;opening=true;$('before').classList.add('hidden');$('tapnote').style.opacity='0';
+ if(RM){$('stage').classList.add('rm','tagoff');setTimeout(()=>$('stage').classList.add('open'),450);setTimeout(()=>reveal(false),1000);return}
+ lidLift();setTimeout(()=>$('stage').classList.add('open'),200);setTimeout(()=>reveal(false),1250)}
+function unwrap(instant){const st=$('stage');$('before').classList.add('hidden');
+ if(instant){st.classList.add('done-instant','open');opening=true;$('tapnote').style.display='none';reveal(true);return}
+ if(opening)return;if(RM){finish();return}
+ let t=offRibbon()?420:0;let last=t;
+ if(!gone.has('lidp')){peel('lidp','l',t);last=t;t+=230}
+ for(const id of ORDER.slice(1)){if(!gone.has(id)){peel(id,'b',t);last=t;t+=120}}
+ setTimeout(finish,last+PEEL-80)}
+function tapAt(e){if(opening)return;if(RM){finish();return}
+ if(offRibbon()){$('tapnote').textContent='Keep going: tap the paper to peel it';return}
+ let q={x:150,y:200};try{const pt=SVGEL.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;q=pt.matrixTransform(SVGEL.getScreenCTM().inverse())}catch(x){}
+ let id=null,from='b';
+ if(q.y<148&&!gone.has('lidp')){id='lidp';from=q.x<150?'l':'r'}
+ else{let i=Math.max(0,Math.min(3,Math.floor((q.x-52)/49))),best=null,bd=9;for(let j=0;j<4;j++)if(!gone.has('s'+j)&&Math.abs(j-i)<bd){bd=Math.abs(j-i);best='s'+j}
+  if(best){id=best;from=q.y>213?'b':'t'}else if(!gone.has('lidp')){id='lidp';from=q.x<150?'l':'r'}}
+ if(!id)return;peel(id,from,0);if(gone.size>=ORDER.length)setTimeout(finish,PEEL-60)}
+function reveal(instant){const a=$('after');a.classList.remove('hidden');if(!instant)a.classList.add('reveal');if(saved)show(saved,true);if(!instant)setTimeout(()=>{try{$('card').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},400)}
+function show(key,quiet){if(!quiet&&!$('stage').classList.contains('open'))unwrap(true);$('key').textContent=key;$('open').href='/gift/?code='+encodeURIComponent(key)+'&go=book';$('f').classList.add('hidden');$('done').classList.remove('hidden');$('cardh').textContent='Your gift is ready';$('copy').onclick=function(){try{navigator.clipboard.writeText(key);$('copy').textContent='Copied'}catch(e){}}}
+
+$('open').addEventListener('click',async function(e){const key=$('key').textContent.trim();if(!key)return;e.preventDefault();const b=this;b.textContent='Opening your book...';
+ let j;try{j=await fetch(GS+'?unlock='+encodeURIComponent(key)+'&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(x){j={ok:false}}
+ if(j.ok){try{localStorage.setItem('gg_key',key.toUpperCase().replace(/[^A-Z0-9]/g,''));localStorage.setItem('gg_paid','1')}catch(x){}location.href='/play/?open=book'}
+ else location.href='/gift/?code='+encodeURIComponent(key)+'&go=book'});
+$('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn').classList.add('hidden');try{$('vid').play()}catch(e){}};
+(async function(){
+ let all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
+ g=all[k];
+ if(!g||!g.live){$('note').textContent='This gift comes through the person or organization that sent it to you. If your link does not open, write to us and we will help.';$('before').innerHTML='<a class="btn red" href="mailto:gifts@gogoguardians.com?subject=Gogo%20Guardians%20Christmas%20gift">Write to gifts@gogoguardians.com</a>';$('stage').classList.add('hidden');return}
+ let signer='';if(!by&&g.by){by=g.by;signer=g.byTitle||''}
+ const t=by?('A Christmas gift from '+by+(g.byJoin?g.byJoin:' at ')+g.name):(g.title||('A Christmas gift from '+g.name));
+ document.title=t+' - Gogo Guardians';$('title').textContent=t;
+ if(g.message){const n=$('note');n.textContent='“'+g.message+'”';if(by){const sm=document.createElement('small');sm.textContent='From '+by+', '+(signer?signer+', ':'')+g.name;n.appendChild(sm)}}
+ if(g.logo){const o=$('orglogo'),oi=document.createElement('img');oi.src=g.logo;oi.alt=g.name;o.appendChild(oi);if(g.logoBg!=='dark')o.classList.add('light');o.classList.remove('hidden')}
+ const tag=$('tag');tag.innerHTML='';
+ if(g.logo){const im=document.createElement('img');im.src=g.logo;im.alt=g.name;tag.appendChild(im)}
+ const tt=document.createElement('span');tt.textContent='From '+(by||g.tag||g.name);tag.appendChild(tt);
+ if(g.logoBg==='dark')tag.classList.add('dark');
+ const candle=ref||g.candle||'';
+ if(candle){const b=$('back');b.href=candle;b.textContent='Back to your '+(g.candleName||g.name)+' Candle';b.classList.remove('hidden')}
+ if(g.explore&&g.explore.url){const e=$('explore');e.href=g.explore.url;e.textContent=g.explore.text;e.classList.remove('hidden')}
+ if(g.ends)$('ends').textContent='Gift ends '+g.ends+'.';
+ if(g.givers!==false)$('giver').classList.remove('hidden');
+ try{saved=localStorage.getItem('gg_gift_'+k)||'';if(saved)$('unwrap').textContent='Unwrap your gift again'}catch(e){}
+})();
+$('unwrap').onclick=()=>{unwrap(false)};
+$('stage').addEventListener('click',e=>{if(!g||!g.live)return;tapAt(e)});
+$('givebtn').onclick=()=>{$('giveform').classList.remove('hidden');$('givebtn').classList.add('hidden');$('gname').focus()};
+$('gmake').onclick=()=>{const n=$('gname').value.replace(/[<>{}\[\]\\\/@#$%^*=_|~`"]/g,'').replace(/\s+/g,' ').trim().slice(0,40);if(!n)return;
+ const u=location.origin+'/christmas/?from='+encodeURIComponent(k)+'&by='+encodeURIComponent(n);const p=$('glink');p.textContent='';
+ const a=document.createElement('a');a.href=u;a.textContent=u;a.style.wordBreak='break-all';p.appendChild(document.createTextNode('Your link: '));p.appendChild(a);
+ try{navigator.clipboard.writeText(u);p.appendChild(document.createTextNode(' (copied)'))}catch(e){}};
+$('f').onsubmit=async function(e){
+ e.preventDefault();if(!g)return;
+ const em=$('em').value.trim(),m=$('msg');m.className='msg err';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent='Please enter a valid email.';return}
+ if(!$('cs').checked){m.textContent='Please tick the box to agree.';return}
+ $('go').disabled=true;m.className='msg';m.textContent='Getting your book ready...';
+ let j;try{j=await fetch(GS+'?claim='+encodeURIComponent(k)+'&email='+encodeURIComponent(em)+'&consent=1&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(x){j={ok:false,why:'net'}}
+ $('go').disabled=false;
+ if(j.ok){try{localStorage.setItem('gg_gift_'+k,j.key)}catch(x){}m.textContent='';show(j.key);return}
+ m.className='msg err';
+ m.textContent=j.why==='closed'?'This gift ended on '+(g.ends||'its closing date')+'. Thank you for your interest!':j.why==='email'?'Please check your email address and try again.':j.why==='busy'?'Lots of families are claiming right now. Please try again in a few minutes.':j.why==='noorg'?'This gift is not open right now. Please use the link you were given.':'We could not reach our server. Please try again in a minute, or write to gifts@gogoguardians.com.';
+};
+</script>
+<script src="/tips.js" defer></script></body></html>
