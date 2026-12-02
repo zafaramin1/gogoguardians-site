@@ -178,6 +178,11 @@ let saved='';
 function unwrap(instant){const st=$('stage');$('before').classList.add('hidden');if(instant){st.classList.add('done-instant','open');reveal(true);return}st.classList.add('shake');setTimeout(()=>{st.classList.remove('shake');st.classList.add('open')},700);setTimeout(()=>reveal(false),5000)}
 function reveal(instant){const a=$('after');a.classList.remove('hidden');if(!instant)a.classList.add('reveal');if(saved)show(saved,true);if(!instant)setTimeout(()=>{try{$('card').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},400)}
 function show(key,quiet){if(!quiet&&!$('stage').classList.contains('open'))unwrap(true);$('key').textContent=key;$('open').href='/gift/?code='+encodeURIComponent(key)+'&go=book';$('f').classList.add('hidden');$('done').classList.remove('hidden');$('cardh').textContent='Your gift is ready';$('copy').onclick=function(){try{navigator.clipboard.writeText(key);$('copy').textContent='Copied'}catch(e){}}}
+
+$('open').addEventListener('click',async function(e){const key=$('key').textContent.trim();if(!key)return;e.preventDefault();const b=this;b.textContent='Opening your book...';
+ let j;try{j=await fetch(GS+'?unlock='+encodeURIComponent(key)+'&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(x){j={ok:false}}
+ if(j.ok){try{localStorage.setItem('gg_key',key.toUpperCase().replace(/[^A-Z0-9]/g,''));localStorage.setItem('gg_paid','1')}catch(x){}location.href='/play/?open=book'}
+ else location.href='/gift/?code='+encodeURIComponent(key)+'&go=book'});
 $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn').classList.add('hidden');try{$('vid').play()}catch(e){}};
 (async function(){
  let all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
@@ -210,7 +215,7 @@ $('f').onsubmit=async function(e){
  const em=$('em').value.trim(),m=$('msg');m.className='msg err';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent='Please enter a valid email.';return}
  if(!$('cs').checked){m.textContent='Please tick the box to agree.';return}
- $('go').disabled=true;m.className='msg';m.textContent='Wrapping it up for you...';
+ $('go').disabled=true;m.className='msg';m.textContent='Getting your book ready...';
  let j;try{j=await fetch(GS+'?claim='+encodeURIComponent(k)+'&email='+encodeURIComponent(em)+'&consent=1&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(x){j={ok:false,why:'net'}}
  $('go').disabled=false;
  if(j.ok){try{localStorage.setItem('gg_gift_'+k,j.key)}catch(x){}m.textContent='';show(j.key);return}
