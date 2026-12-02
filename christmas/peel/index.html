@@ -67,7 +67,7 @@ input[type=email],input[type=text]{width:100%;padding:14px;border-radius:12px;bo
 .giver .row button{border:0;border-radius:12px;background:#d9dee6;color:#16181d;font:800 15px system-ui;padding:0 14px;cursor:pointer}
 .gogo{width:110px;height:auto;margin:26px auto 0;display:block;opacity:.85}
 @media (prefers-reduced-motion:reduce){.snow{animation:none}}
-</style></head><body><div class="snow" aria-hidden="true"></div><div class="wrap">
+</style></head><body><script src="/loader.js"></script><script>GGLoad.show(['Opening your gift...','Waking up Gogo...','Tying the ribbon...'])</script><div class="snow" aria-hidden="true"></div><div class="wrap">
 <div class="orglogo hidden" id="orglogo"></div>
 <p class="eyebrow">Merry Christmas</p>
 <h1 id="title">A Christmas gift for your family</h1>
@@ -242,14 +242,22 @@ function tapAt(e){if(opening)return;if(RM){finish();return}
 function reveal(instant){const a=$('after');a.classList.remove('hidden');if(!instant)a.classList.add('reveal');if(saved)show(saved,true);if(!instant)setTimeout(()=>{try{$('card').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},400)}
 function show(key,quiet){if(!quiet&&!$('stage').classList.contains('open'))unwrap(true);$('key').textContent=key;$('open').href='/gift/?code='+encodeURIComponent(key)+'&go=book';$('f').classList.add('hidden');$('done').classList.remove('hidden');$('cardh').textContent='Your gift is ready';$('copy').onclick=function(){try{navigator.clipboard.writeText(key);$('copy').textContent='Copied'}catch(e){}}}
 
-$('open').addEventListener('click',async function(e){const key=$('key').textContent.trim();if(!key)return;e.preventDefault();const b=this;b.textContent='Opening your book...';
+$('open').addEventListener('click',async function(e){const key=$('key').textContent.trim();if(!key)return;e.preventDefault();const b=this;b.textContent='Opening your book...';GGLoad.show(['Opening your book...','Waking up Gogo...','Finding page one...']);
  let j;try{j=await fetch(GS+'?unlock='+encodeURIComponent(key)+'&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(x){j={ok:false}}
  if(j.ok){try{localStorage.setItem('gg_key',key.toUpperCase().replace(/[^A-Z0-9]/g,''));localStorage.setItem('gg_paid','1')}catch(x){}location.href='/play/?open=book'}
  else location.href='/gift/?code='+encodeURIComponent(key)+'&go=book'});
+window.addEventListener('pageshow',e=>{if(e.persisted){GGLoad.hide();$('open').textContent='Open my book'}});
 $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn').classList.add('hidden');try{$('vid').play()}catch(e){}};
 (async function(){
  let all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
  g=all[k];
+ // TEST COPY: the Candle for each key (moves to gifts.json when this goes live)
+ const CANDLES={zafar:'https://candlemenow.com/k/cndl_DqW3kwqQ-OkG',tutorabc:'https://candlemenow.com/k/cndl_y2y2ZAobNKGP'};
+ if(g&&!g.candle&&CANDLES[k])g.candle=CANDLES[k];
+ if(Q.get('loader')==='1'){await new Promise(r=>setTimeout(r,9000))}
+ // Everyone goes through the Candle first; the Candle links back here with c=1.
+ if(g&&g.live&&g.candle&&Q.get('c')!=='1'){location.replace(g.candle);return}
+ GGLoad.hide();
  if(!g||!g.live){$('note').textContent='This gift comes through the person or organization that sent it to you. If your link does not open, write to us and we will help.';$('before').innerHTML='<a class="btn red" href="mailto:gifts@gogoguardians.com?subject=Gogo%20Guardians%20Christmas%20gift">Write to gifts@gogoguardians.com</a>';$('stage').classList.add('hidden');return}
  let signer='';if(!by&&g.by){by=g.by;signer=g.byTitle||''}
  const t=by?('A Christmas gift from '+by+(g.byJoin?g.byJoin:' at ')+g.name):(g.title||('A Christmas gift from '+g.name));
@@ -260,7 +268,7 @@ $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn'
  if(g.logo){const im=document.createElement('img');im.src=g.logo;im.alt=g.name;tag.appendChild(im)}
  const tt=document.createElement('span');tt.textContent='From '+(by||g.tag||g.name);tag.appendChild(tt);
  if(g.logoBg==='dark')tag.classList.add('dark');
- const candle=ref||g.candle||'';
+ const candle=g.candle||ref||'';
  if(candle){const b=$('back');b.href=candle;b.textContent='Back to your '+(g.candleName||g.name)+' Candle';b.classList.remove('hidden')}
  if(g.explore&&g.explore.url){const e=$('explore');e.href=g.explore.url;e.textContent=g.explore.text;e.classList.remove('hidden')}
  if(g.ends)$('ends').textContent='Gift ends '+g.ends+'.';
@@ -279,9 +287,9 @@ $('f').onsubmit=async function(e){
  const em=$('em').value.trim(),m=$('msg');m.className='msg err';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent='Please enter a valid email.';return}
  if(!$('cs').checked){m.textContent='Please tick the box to agree.';return}
- $('go').disabled=true;m.className='msg';m.textContent='Getting your book ready...';
+ $('go').disabled=true;m.className='msg';m.textContent='Getting your book ready...';GGLoad.show(['Finding your book...','Writing your name on the gift...','Waking up Gogo...']);
  let j;try{j=await fetch(GS+'?claim='+encodeURIComponent(k)+'&email='+encodeURIComponent(em)+'&consent=1&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(x){j={ok:false,why:'net'}}
- $('go').disabled=false;
+ $('go').disabled=false;GGLoad.hide();
  if(j.ok){try{localStorage.setItem('gg_gift_'+k,j.key)}catch(x){}m.textContent='';show(j.key);return}
  m.className='msg err';
  m.textContent=j.why==='closed'?'This gift ended on '+(g.ends||'its closing date')+'. Thank you for your interest!':j.why==='email'?'Please check your email address and try again.':j.why==='busy'?'Lots of families are claiming right now. Please try again in a few minutes.':j.why==='noorg'?'This gift is not open right now. Please use the link you were given.':'We could not reach our server. Please try again in a minute, or write to gifts@gogoguardians.com.';
