@@ -33,5 +33,16 @@
   "candleName": "Teacher",
   "live": true,
   "byJoin": " and "
+ },
+ "zafar": {
+  "name": "Zafar Amin",
+  "title": "A Christmas gift from Zafar Amin",
+  "tag": "Zafar Amin",
+  "logo": "",
+  "message": "Merry Christmas. This year my gift to you and your family is a story I wrote, to share and to read together.",
+  "ends": "December 24",
+  "candle": "",
+  "givers": false,
+  "live": true
  }
 }

@@ -182,7 +182,7 @@ $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn'
 (async function(){
  let all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
  g=all[k];
- if(!g||!g.live){$('note').textContent='This gift comes through the organization that sent it to you. Please use the link they shared.';$('before').classList.add('hidden');return}
+ if(!g||!g.live){$('note').textContent='This gift comes through the person or organization that sent it to you. If your link does not open, write to us and we will help.';$('before').innerHTML='<a class="btn red" href="mailto:gifts@gogoguardians.com?subject=Gogo%20Guardians%20Christmas%20gift">Write to gifts@gogoguardians.com</a>';$('stage').classList.add('hidden');return}
  let signer='';if(!by&&g.by){by=g.by;signer=g.byTitle||''}
  const t=by?('A Christmas gift from '+by+(g.byJoin?g.byJoin:' at ')+g.name):(g.title||('A Christmas gift from '+g.name));
  document.title=t+' - Gogo Guardians';$('title').textContent=t;
