@@ -81,6 +81,7 @@ function render(dir){let h;const n=N();
  const nx=PAGES&&PAGES[cur];if(nx){const im=new Image();im.src=I+nx.img}
  if(window.innerWidth<760&&dir)try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
 function go(d){if(!PAGES)return;const n=Math.max(0,Math.min(N()-1,cur+d));if(n===cur)return;cur=n;startMusic();flip();render(d)}
+document.addEventListener('pointerdown',()=>{if(PAGES)startMusic()},{once:true});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 book.addEventListener('click',e=>{const b=e.target.closest('[data-go]');
  if(b){const g=b.dataset.go;if(g==='next')go(1);else if(g==='reveal'){b.hidden=true;b.nextElementSibling.hidden=false}else{cur=0;render(-1)}return}
@@ -93,7 +94,7 @@ let MUS=ls('gg_pbmus')!=='0',SND=ls('gg_flipsnd')!=='0',AC=null,started=false,lo
 function season(){const d=new Date(),m=d.getMonth(),day=d.getDate();return m===11||(m===0&&day<=6)}
 const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};function hz(n){const m=n.match(/^([A-G])(#?)(\d)$/);return 440*Math.pow(2,(12*(+m[3]+1)+NOTE[m[1]]+(m[2]?1:0)-69)/12)}
 function S(str){return str.trim().split(/\s+/).map(t=>{const [n,b]=t.split(':');return [n,+b]})}
-// public-domain carols, as simple music-box melodies
+// public-domain carols, as simple music-box melodies (recorded into carols.mp3: Jingle Bells, Silent Night, Deck the Halls, We Wish You a Merry Christmas)
 const CAROLS=[
  {bpm:132,n:S('E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4')},
  {bpm:76,n:S('G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:6')},
@@ -106,8 +107,8 @@ function tone(f,t,d){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC
  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(AC.destination);o.start(t);o2.start(t);o.stop(t+Math.max(.7,d*1.7));o2.stop(t+Math.max(.7,d*1.7))}
 function tick(){if(!MUS||!AC)return;while(nt<AC.currentTime+1.2){const c=CAROLS[ci],beat=60/c.bpm,[n,b]=c.n[ni];tone(hz(n),nt,b*beat);nt+=b*beat;ni++;if(ni>=c.n.length){ni=0;ci=(ci+1)%CAROLS.length;nt+=2.5}}loopT=setTimeout(tick,300)}
 function startMusic(){if(started||!MUS)return;started=true;
- if(season()){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();nt=AC.currentTime+.2;tick()}catch(e){}}
- else{bgA=bgA||new Audio('/play/sfx/m_rise.mp3');bgA.loop=true;bgA.volume=.3;bgA.play().catch(()=>{})}}
+ // an audio file (not Web Audio) so it also plays when an iPhone's silent switch is on
+ bgA=bgA||new Audio(season()?'/picture-book/carols.mp3':'/play/sfx/m_rise.mp3');bgA.loop=true;bgA.volume=season()?.45:.3;bgA.play().catch(()=>{started=false})}
 function stopMusic(){started=false;clearTimeout(loopT);if(AC)try{AC.suspend()}catch(e){}if(bgA)bgA.pause()}
 let swA=null;function flip(){if(!SND)return;try{swA=swA||new Audio('/play/sfx/swoosh.mp3');swA.volume=.25;swA.currentTime=0;swA.play().catch(()=>{})}catch(e){}}
 function paintSw(){$('mus').innerHTML='&#9835; Music: '+(MUS?'On':'Off');$('mus').classList.toggle('off',!MUS);$('mus').setAttribute('aria-pressed',MUS);$('snd').textContent='Page sound: '+(SND?'On':'Off');$('snd').classList.toggle('off',!SND);$('snd').setAttribute('aria-pressed',SND)}
