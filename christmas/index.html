@@ -80,6 +80,15 @@ input[type=email],input[type=text]{width:100%;padding:14px;border-radius:12px;bo
 .gogo{width:110px;height:auto;margin:26px auto 0;display:block;opacity:.85}
 @media (prefers-reduced-motion:reduce){.snow{animation:none}#lid,#body,#shadow,.cover,.tag{transition:none}}
 .pblink{margin:10px 0 0;font:600 15px system-ui,sans-serif}.pblink a{color:#e8d49a}
+.passon{margin:26px auto 0;max-width:460px;background:#ffffff0d;border:1px solid #ffffff24;border-radius:16px;padding:18px 16px;text-align:center}
+.passon h3{margin:0 0 4px;font-family:"Cinzel",Georgia,serif;color:var(--silver);font-size:20px}
+.passon input{width:100%;box-sizing:border-box;margin:6px 0 0;padding:12px;border-radius:10px;border:1px solid #ffffff33;background:#0e0e12;color:#fff;font:16px system-ui,sans-serif}
+.passon .pf{display:flex;gap:8px}.passon .pf input{flex:1;min-width:0}
+.passon .pb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.passon .pb button{border:0;border-radius:12px;padding:11px 14px;font:800 15px system-ui,sans-serif;cursor:pointer;background:#d9dee6;color:#16181d}
+.passon .pb #pwa{background:#25d366;color:#08140c}
+.passon .pb #pmail{background:linear-gradient(180deg,#e0334f,#b3122b);color:#fff}
+.passon .via{font:600 14px system-ui,sans-serif;color:var(--muted)}
 </style></head><body><script src="/loader.js"></script><script>GGLoad.show(['Opening your gift...','Waking up Gogo...','Tying the ribbon...'])</script><div class="snow" aria-hidden="true"></div><div class="wrap">
 <div class="orglogo hidden" id="orglogo"></div>
 <p class="eyebrow">Merry Christmas</p>
@@ -160,6 +169,14 @@ input[type=email],input[type=text]{width:100%;padding:14px;border-radius:12px;bo
 </div>
 </div>
 
+<div class="passon hidden" id="passon">
+<h3>Pass the gift on</h3>
+<p class="small">Send this free Christmas gift to family and friends. It goes from your own WhatsApp, texts or email.</p>
+<div class="pf"><input id="pname" type="text" maxlength="30" placeholder="Your name (optional)" aria-label="Your name"><input id="pto" type="text" maxlength="30" placeholder="Their first name (optional)" aria-label="Their first name"></div>
+<input id="pmails" type="text" placeholder="Emails, one or many, with commas (optional)" aria-label="Emails" inputmode="email">
+<div class="pb"><button type="button" id="pwa">WhatsApp</button><button type="button" id="psms">Text message</button><button type="button" id="pmail">Email</button><button type="button" id="pmore" class="hidden">More...</button><button type="button" id="pcopy">Copy link</button></div>
+<p class="small" id="pmsg" aria-live="polite"></p>
+</div>
 <div class="giver hidden" id="giver">
 <button class="link" type="button" id="givebtn">Giving this gift? Add your name to it</button>
 <div id="giveform" class="hidden">
@@ -186,6 +203,23 @@ if(to){try{document.querySelector('.eyebrow').textContent='Merry Christmas, '+to
 // If the family came from a Candle, "Back to your Candle" returns to that exact Candle.
 let ref='';try{ref=sessionStorage.getItem('gg_ref_'+k)||'';if(!ref&&/candleme|iddas\.tech/i.test(document.referrer)){ref=document.referrer;sessionStorage.setItem('gg_ref_'+k,ref)}}catch(e){}
 let saved='';
+
+// Pass the gift on: the family sends it from their own WhatsApp, texts or email (we send nothing), with their name on it.
+const via=(Q.get('via')||'').replace(/[^A-Za-z .'-]/g,'').replace(/\s+/g,' ').trim().slice(0,30);
+if(via){try{const p=document.createElement('p');p.className='via';p.textContent='Passed on to you by '+via;document.querySelector('.eyebrow').after(p)}catch(e){}}
+function clean(v,n){return (v||'').replace(/[^A-Za-z .'-]/g,'').replace(/\s+/g,' ').trim().slice(0,n)}
+function passLink(){const u=new URL('/christmas/',location.origin);u.searchParams.set('from',k);u.searchParams.set('c','1');const t=clean($('pto').value,30),n=clean($('pname').value,30);if(t)u.searchParams.set('to',t);if(n)u.searchParams.set('via',n);return u.toString()}
+function passText(){const t=clean($('pto').value,30),n=clean($('pname').value,30);return 'Merry Christmas'+(t?', '+t:'')+'! '+(n?n+' is passing on':'Here is')+' a free Christmas gift for your family: Gogo Guardians, an illustrated adventure with a riddle game for ages 7 to 13. Open your gift here: '+passLink()+(g&&g.ends?' (free until '+g.ends+')':'')}
+function pmsg(t){$('pmsg').textContent=t}
+$('pwa').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(passText())};
+$('psms').onclick=()=>{location.href='sms:?&body='+encodeURIComponent(passText())};
+$('pmail').onclick=()=>{const list=($('pmails').value||'').split(/[\s,;]+/).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)).slice(0,50);
+ const subj='A Christmas gift for your family';const body=passText();
+ const head=list.length>1?'mailto:?bcc='+encodeURIComponent(list.join(','))+'&':'mailto:'+(list[0]?encodeURIComponent(list[0]):'')+'?';
+ location.href=head+'subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+ pmsg(list.length>1?'Your email app opens with '+list.length+' people in BCC, so they do not see each other.':'')};
+if(navigator.share){$('pmore').classList.remove('hidden');$('pmore').onclick=()=>{navigator.share({title:'A Christmas gift for your family',text:passText()}).catch(()=>{})}}
+$('pcopy').onclick=async()=>{try{await navigator.clipboard.writeText(passText());pmsg('Copied. Paste it anywhere.')}catch(e){prompt('Copy this:',passText())}};
 const STEPS=['off-lid','off-pL','off-pR','off-pB'];let step=0,opening=false;
 function finish(){if(opening)return;opening=true;const st=$('stage');st.classList.add('open');$('before').classList.add('hidden');$('tapnote').style.opacity='0';setTimeout(()=>reveal(false),1400)}
 function tear(){const st=$('stage');if(opening||step>=STEPS.length)return;if(step===0){$('tapnote').textContent='Keep going...'}st.classList.add(STEPS[step++]);if(step>=STEPS.length)setTimeout(finish,700)}
@@ -224,6 +258,7 @@ $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn'
  if(g.explore&&g.explore.url){const e=$('explore');e.href=g.explore.url;e.textContent=g.explore.text;e.classList.remove('hidden')}
  if(g.ends)$('ends').textContent='Gift ends '+g.ends+'.';
  if(g.givers!==false)$('giver').classList.remove('hidden');
+ $('passon').classList.remove('hidden');
  // Back from the 5-minute story: open the gift straight to the claim card.
  if(location.hash==='#claim'){unwrap(true);setTimeout(()=>{try{$('card').scrollIntoView({block:'center'})}catch(e){}},300)}
  try{saved=localStorage.getItem('gg_gift_'+k)||'';if(saved)$('unwrap').textContent='Unwrap your gift again'}catch(e){}
