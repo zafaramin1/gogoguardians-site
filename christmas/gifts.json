@@ -3,7 +3,7 @@
     "name": "Your Company",
     "logo": "",
     "message": "Merry Christmas from all of us. This year our gift to your family is a story to share.",
-    "ends": "December 24",
+    "ends": "December 31",
     "live": false
   },
   "tutorabc": {
@@ -11,7 +11,7 @@
     "logo": "/christmas/logos/tutorabc.svg",
     "logoBg": "light",
     "message": "Merry Christmas from all of us at TutorABC. This year our gift to your family is a story to share, and a reason to read together.",
-    "ends": "December 24",
+    "ends": "December 31",
     "candle": "https://candlemenow.com/k/cndl_y2y2ZAobNKGP",
     "explore": {
       "text": "Explore TutorABC's programs for kids and adults",
@@ -29,7 +29,7 @@
     "logo": "/christmas/logos/slp.png",
     "logoBg": "dark",
     "message": "Merry Christmas. Thank you for learning with us. This story is our gift to your family.",
-    "ends": "December 24",
+    "ends": "December 31",
     "candle": "",
     "candleName": "Teacher",
     "live": true,
@@ -41,7 +41,7 @@
     "tag": "Zafar Amin",
     "logo": "",
     "message": "Merry Christmas. This year my gift to you and your family is a story I wrote, to share and to read together.",
-    "ends": "December 24",
+    "ends": "December 31",
     "candle": "https://candlemenow.com/k/cndl_DqW3kwqQ-OkG",
     "givers": false,
     "live": true,
