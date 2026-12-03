@@ -67,6 +67,7 @@ input[type=email],input[type=text]{width:100%;padding:14px;border-radius:12px;bo
 .giver .row button{border:0;border-radius:12px;background:#d9dee6;color:#16181d;font:800 15px system-ui;padding:0 14px;cursor:pointer}
 .gogo{width:110px;height:auto;margin:26px auto 0;display:block;opacity:.85}
 @media (prefers-reduced-motion:reduce){.snow{animation:none}}
+.pblink{margin:10px 0 0;font:600 15px system-ui,sans-serif}.pblink a{color:#e8d49a}
 </style></head><body><script src="/loader.js"></script><script>GGLoad.show(['Opening your gift...','Waking up Gogo...','Tying the ribbon...'])</script><div class="snow" aria-hidden="true"></div><div class="wrap">
 <div class="orglogo hidden" id="orglogo"></div>
 <p class="eyebrow">Merry Christmas</p>
@@ -166,6 +167,7 @@ input[type=email],input[type=text]{width:100%;padding:14px;border-radius:12px;bo
 <button class="btn" type="button" id="trailerbtn">Get a sneak peek: watch the 1-minute trailer</button>
 <div class="film hidden" id="film"><video id="vid" src="/promo/trailer-film.mp4" poster="/promo/cover.jpg" controls playsinline preload="none"></video></div>
 <a class="btn red" id="open" href="/gift/">Open my book</a>
+<p class="pblink"><a id="pbook" href="/picture-book/">Short on time? Read the 15-minute picture-book edition</a></p>
 <a class="btn ghost hidden" id="back" href="#">Back to your Candle</a>
 <a class="explore hidden" id="explore" href="#" target="_blank" rel="noopener"></a>
 <p class="small" style="margin-top:10px">We also emailed it to you. The code opens the book and the game on up to 3 of your devices, so keep it.</p>
@@ -243,10 +245,12 @@ function tapAt(e){if(opening)return;if(RM){finish();return}
 function reveal(instant){const a=$('after');a.classList.remove('hidden');if(!instant)a.classList.add('reveal');if(saved)show(saved,true);if(!instant)setTimeout(()=>{try{$('card').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},400)}
 function show(key,quiet){if(!quiet&&!$('stage').classList.contains('open'))unwrap(true);$('key').textContent=key;$('open').href='/gift/?code='+encodeURIComponent(key)+'&go=book';$('f').classList.add('hidden');$('done').classList.remove('hidden');$('cardh').textContent='Your gift is ready';$('copy').onclick=function(){try{navigator.clipboard.writeText(key);$('copy').textContent='Copied'}catch(e){}}}
 
-$('open').addEventListener('click',async function(e){const key=$('key').textContent.trim();if(!key)return;e.preventDefault();const b=this;b.textContent='Opening your book...';GGLoad.show(['Opening your book...','Waking up Gogo...','Finding page one...']);
+async function openBook(e,to){const key=$('key').textContent.trim();if(!key)return;e.preventDefault();const b=this;b.textContent='Opening your book...';GGLoad.show(['Opening your book...','Waking up Gogo...','Finding page one...']);
  let j;try{j=await fetch(GS+'?unlock='+encodeURIComponent(key)+'&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(x){j={ok:false}}
- if(j.ok){try{localStorage.setItem('gg_key',key.toUpperCase().replace(/[^A-Z0-9]/g,''));localStorage.setItem('gg_paid','1')}catch(x){}location.href='/play/?open=book'}
- else location.href='/gift/?code='+encodeURIComponent(key)+'&go=book'});
+ if(j.ok){try{localStorage.setItem('gg_key',key.toUpperCase().replace(/[^A-Z0-9]/g,''));localStorage.setItem('gg_paid','1')}catch(x){}location.href=to}
+ else location.href='/gift/?code='+encodeURIComponent(key)+'&go=book'}
+$('open').addEventListener('click',function(e){openBook.call(this,e,'/play/?open=book')});
+$('pbook').addEventListener('click',function(e){openBook.call($('open'),e,'/picture-book/')});
 window.addEventListener('pageshow',e=>{if(e.persisted){GGLoad.hide();$('open').textContent='Open my book'}});
 $('storybtn').href='/christmas/story/'+location.search;
 $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn').classList.add('hidden');try{$('vid').play()}catch(e){}};
