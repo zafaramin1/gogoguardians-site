@@ -130,6 +130,7 @@ input[type=email],input[type=text]{width:100%;padding:14px;border-radius:12px;bo
 </div>
 
 <div id="after" class="hidden">
+<a class="btn ghost" id="storybtn" href="/christmas/story/">New: read a 5-minute story first, <i>The Glowing Gift</i></a>
 <ul class="inside">
 <li>The whole illustrated book, with pages you turn, and 99 full-color pictures</li>
 <li>A riddle game in every chapter that unlocks the next world</li>
@@ -196,6 +197,7 @@ $('open').addEventListener('click',async function(e){const key=$('key').textCont
  if(j.ok){try{localStorage.setItem('gg_key',key.toUpperCase().replace(/[^A-Z0-9]/g,''));localStorage.setItem('gg_paid','1')}catch(x){}location.href='/play/?open=book'}
  else location.href='/gift/?code='+encodeURIComponent(key)+'&go=book'});
 window.addEventListener('pageshow',e=>{if(e.persisted){GGLoad.hide();$('open').textContent='Open my book'}});
+$('storybtn').href='/christmas/story/'+location.search;
 $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn').classList.add('hidden');try{$('vid').play()}catch(e){}};
 (async function(){
  let all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
@@ -218,6 +220,8 @@ $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn'
  if(g.explore&&g.explore.url){const e=$('explore');e.href=g.explore.url;e.textContent=g.explore.text;e.classList.remove('hidden')}
  if(g.ends)$('ends').textContent='Gift ends '+g.ends+'.';
  if(g.givers!==false)$('giver').classList.remove('hidden');
+ // Back from the 5-minute story: open the gift straight to the claim card.
+ if(location.hash==='#claim'){unwrap(true);setTimeout(()=>{try{$('card').scrollIntoView({block:'center'})}catch(e){}},300)}
  try{saved=localStorage.getItem('gg_gift_'+k)||'';if(saved)$('unwrap').textContent='Unwrap your gift again'}catch(e){}
 })();
 $('unwrap').onclick=()=>{unwrap(false)};
