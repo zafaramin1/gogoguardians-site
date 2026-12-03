@@ -19,7 +19,7 @@ button{padding:12px 16px;border-radius:10px;border:0;background:#d4a537;color:#0
 .small{color:var(--muted);font:13px system-ui,sans-serif;margin-top:22px}
 .small a{color:var(--gold)}
 </style></head>
-<body><div class="box">
+<body><script src="/loader.js"></script><div class="box">
 <img src="/promo/cover.jpg" alt="Gogo Guardians book cover" width="1000" height="1600">
 <h1>A gift for you</h1>
 <p class="sub">Someone gave you Gogo Guardians: the illustrated adventure, the riddle game, short animations and the soundtrack.</p>
@@ -41,10 +41,10 @@ async function open_(raw){
  const v=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(v.length!==12){$('msg').className='msg err';$('msg').textContent='That gift code does not match. Check the card and try again.';$('f').hidden=false;return}
  $('code').textContent=v.slice(0,4)+'-'+v.slice(4,8)+'-'+v.slice(8);$('codewrap').hidden=false;
- $('msg').className='msg';$('msg').textContent='Opening your gift...';
+ $('msg').className='msg';$('msg').textContent='Opening your gift...';if(window.GGLoad)GGLoad.show(['Opening your gift...','Waking up Gogo...','Finding your book...']);
  let j;try{j=await fetch(GS+'?unlock='+encodeURIComponent(v)+'&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(e){j={ok:false,why:'net'}}
- if(j.ok){try{localStorage.setItem('gg_key',v);localStorage.setItem('gg_paid','1')}catch(e){}$('msg').textContent='Your gift is open on this device. Enjoy the adventure!';$('go').hidden=false;$('f').hidden=true;if(GO==='book')setTimeout(()=>location.href='/play/?open=book',900)}
- else{$('msg').className='msg err';$('msg').textContent=why(j);$('f').hidden=false}
+ if(j.ok){try{localStorage.setItem('gg_key',v);localStorage.setItem('gg_paid','1')}catch(e){}$('msg').textContent='Your gift is open on this device. Enjoy the adventure!';$('go').hidden=false;$('f').hidden=true;if(GO!=='book'&&window.GGLoad)GGLoad.hide();if(GO==='book')setTimeout(()=>location.href='/play/?open=book',900)}
+ else{if(window.GGLoad)GGLoad.hide();$('msg').className='msg err';$('msg').textContent=why(j);$('f').hidden=false}
 }
 const q=new URLSearchParams(location.search).get('code');const GO=new URLSearchParams(location.search).get('go');
 try{history.replaceState(null,'',location.pathname)}catch(e){}

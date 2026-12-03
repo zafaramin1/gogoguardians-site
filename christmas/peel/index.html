@@ -256,7 +256,7 @@ $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn'
  if(g&&!g.candle&&CANDLES[k])g.candle=CANDLES[k];
  if(Q.get('loader')==='1'){await new Promise(r=>setTimeout(r,9000))}
  // Everyone goes through the Candle first; the Candle links back here with c=1.
- if(g&&g.live&&g.candle&&Q.get('c')!=='1'){location.replace(g.candle);return}
+ if(g&&g.live&&g.candle&&(g.candleFirst||/\/peel\//.test(location.pathname))&&Q.get('c')!=='1'){location.replace(g.candle);return}
  GGLoad.hide();
  if(!g||!g.live){$('note').textContent='This gift comes through the person or organization that sent it to you. If your link does not open, write to us and we will help.';$('before').innerHTML='<a class="btn red" href="mailto:gifts@gogoguardians.com?subject=Gogo%20Guardians%20Christmas%20gift">Write to gifts@gogoguardians.com</a>';$('stage').classList.add('hidden');return}
  let signer='';if(!by&&g.by){by=g.by;signer=g.byTitle||''}
