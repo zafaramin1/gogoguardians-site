@@ -45,6 +45,6 @@
     "candle": "https://candlemenow.com/k/cndl_DqW3kwqQ-OkG",
     "givers": false,
     "live": true,
-    "candleFirst": false
+    "candleFirst": true
   }
 }
