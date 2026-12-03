@@ -161,7 +161,7 @@ input[type=email],input[type=text]{width:100%;padding:14px;border-radius:12px;bo
 <div class="film hidden" id="film"><video id="vid" src="/promo/trailer-film.mp4" poster="/promo/cover.jpg" controls playsinline preload="none"></video></div>
 <a class="btn red" id="open" href="/gift/">Open my book</a>
 <p class="pblink"><a id="pbook" href="/picture-book/">For younger readers: the 15-minute Read-Aloud Edition</a></p>
-<a class="btn ghost hidden" id="back" href="#">Back to your Candle</a>
+<a class="btn ghost hidden" id="back" href="#">Save the Candle to your phone</a>
 <a class="explore hidden" id="explore" href="#" target="_blank" rel="noopener"></a>
 <p class="small" style="margin-top:10px">We also emailed it to you. The code opens the book and the game on up to 3 of your devices, so keep it.</p>
 </div>
@@ -254,7 +254,7 @@ $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn'
  const tt=document.createElement('span');tt.textContent='From '+(by||g.tag||g.name);tag.appendChild(tt);
  if(g.logoBg==='dark')tag.classList.add('dark');
  const candle=g.candle||ref||'';
- if(candle){const b=$('back');b.href=candle;b.textContent='Back to your '+(g.candleName||g.name)+' Candle';b.classList.remove('hidden')}
+ if(candle){const b=$('back');b.href=candle;b.textContent='Save the '+(g.candleName||g.name)+' Candle to your phone';b.classList.remove('hidden')}
  if(g.explore&&g.explore.url){const e=$('explore');e.href=g.explore.url;e.textContent=g.explore.text;e.classList.remove('hidden')}
  if(g.ends)$('ends').textContent='Gift ends '+g.ends+'.';
  if(g.givers!==false)$('giver').classList.remove('hidden');
