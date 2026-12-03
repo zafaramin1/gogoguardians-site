@@ -110,7 +110,7 @@ function startMusic(){if(started||!MUS)return;started=true;
  // an audio file (not Web Audio) so it also plays when an iPhone's silent switch is on
  bgA=bgA||new Audio(season()?'/picture-book/carols.mp3':'/play/sfx/m_rise.mp3');bgA.loop=true;bgA.volume=season()?.45:.3;bgA.play().catch(()=>{started=false})}
 function stopMusic(){started=false;clearTimeout(loopT);if(AC)try{AC.suspend()}catch(e){}if(bgA)bgA.pause()}
-let swA=null;function flip(){if(!SND)return;try{swA=swA||new Audio('/play/sfx/swoosh.mp3');swA.volume=.25;swA.currentTime=0;swA.play().catch(()=>{})}catch(e){}}
+let swA=null;function flip(){if(!SND)return;try{swA=swA||new Audio('/picture-book/flip.mp3');swA.volume=.25;swA.currentTime=0;swA.play().catch(()=>{})}catch(e){}}
 function paintSw(){$('mus').innerHTML='&#9835; Music: '+(MUS?'On':'Off');$('mus').classList.toggle('off',!MUS);$('mus').setAttribute('aria-pressed',MUS);$('snd').textContent='Page sound: '+(SND?'On':'Off');$('snd').classList.toggle('off',!SND);$('snd').setAttribute('aria-pressed',SND)}
 $('mus').onclick=()=>{MUS=!MUS;ls('gg_pbmus',MUS?'1':'0');paintSw();if(MUS){if(AC)try{AC.resume()}catch(e){}started=false;startMusic()}else stopMusic()};
 $('snd').onclick=()=>{SND=!SND;ls('gg_flipsnd',SND?'1':'0');paintSw()};
