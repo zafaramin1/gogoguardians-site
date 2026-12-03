@@ -36,6 +36,7 @@ h2{font-family:"Cinzel",Georgia,serif;font-size:clamp(22px,3vw,30px);line-height
 .btn{display:inline-block;border:0;cursor:pointer;margin:14px 6px 0;background:linear-gradient(180deg,#fbe7a8,#d9a441 55%,#a8721e);color:#1b1608;font:800 18px system-ui,sans-serif;padding:15px 26px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(217,164,65,.3)}
 .btn.ghost{background:transparent;border:1.5px solid #9aa3b0;color:var(--silver);box-shadow:none;font-size:16px}
 .msg{font:600 15px system-ui,sans-serif;color:#ffd7a0;min-height:1.4em}
+.codebox{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}.codebox input{width:min(300px,80vw);padding:14px;border-radius:12px;border:1px solid #ffffff55;background:#0e0e12;color:#fff;font:700 17px system-ui,sans-serif;text-align:center;letter-spacing:.04em}.codebox .btn{margin:0}
 .nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;margin-top:14px;font:600 14px system-ui,sans-serif;color:var(--muted)}
 .pill{border-radius:999px;padding:12px 20px;font:800 16px system-ui,sans-serif;background:#16162a;border:1.5px solid #d9b25a;color:#f3e3b5;cursor:pointer}
 .pill:disabled{opacity:.35;cursor:default}
@@ -67,7 +68,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorag
 function N(){return (PAGES?PAGES.length:0)+2}
 function cover(){
  if(PAGES)return '<div class="full"><img src="'+I+'q1-3.jpg" alt=""><span class="eye">The Read-Aloud Edition</span><h1>Gogo Guardians</h1><p>For younger readers, bedtime and story time. The whole adventure in about 15 minutes.</p><button class="btn" type="button" data-go="next">Start reading</button></div>';
- if(locked)return '<div class="full"><img src="'+I+'q1-3.jpg" alt=""><span class="eye">The Read-Aloud Edition</span><h1>Gogo Guardians</h1><p>For younger readers, bedtime and story time. The whole adventure in 29 pictures. It comes with the full book.</p><p class="msg">'+why+'</p><div><a class="btn" href="/gift/">I have a code</a><a class="btn ghost" href="/buy/">Get the book</a></div></div>';
+ if(locked)return '<div class="full"><img src="'+I+'q1-3.jpg" alt=""><span class="eye">The Read-Aloud Edition</span><h1>Gogo Guardians</h1><p>For younger readers, bedtime and story time. The whole adventure in 29 pictures. It comes with the full book.</p><p class="msg" id="umsg">'+why+'</p><div class="codebox"><input id="ucode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your code, e.g. GOGO-ABCD-EFGH" aria-label="Your code"><button class="btn" type="button" data-go="unlock">Open</button></div><div><a class="btn ghost" href="/buy/">Get the book</a></div></div>';
  return '<div class="full"><img src="'+I+'q1-3.jpg" alt=""><span class="eye">The Read-Aloud Edition</span><h1>Gogo Guardians</h1><p>Opening your book...</p></div>'}
 function render(dir){let h;const n=N();
  if(cur===0)h=cover();
@@ -84,7 +85,7 @@ function go(d){if(!PAGES)return;const n=Math.max(0,Math.min(N()-1,cur+d));if(n==
 document.addEventListener('pointerdown',()=>{if(PAGES)startMusic()},{once:true});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 book.addEventListener('click',e=>{const b=e.target.closest('[data-go]');
- if(b){const g=b.dataset.go;if(g==='next')go(1);else if(g==='reveal'){b.hidden=true;b.nextElementSibling.hidden=false}else{cur=0;render(-1)}return}
+ if(b){const g=b.dataset.go;if(g==='unlock'){unlockCode();return}if(g==='next')go(1);else if(g==='reveal'){b.hidden=true;b.nextElementSibling.hidden=false}else{cur=0;render(-1)}return}
  if(e.target.closest('a,button,.answer'))return;const r=book.getBoundingClientRect();go(e.clientX<r.left+r.width*0.3?-1:1)});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 let sx=null;book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});book.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
@@ -119,11 +120,21 @@ paintSw();
 
 // ---- load the pages for this device's code ----
 render(0);
-(async()=>{const k=ls('gg_key'),d=ls('gg_dev')||'nodev';
+function devId(){let d=ls('gg_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());ls('gg_dev',d)}return d}
+// Type a code right here: unlock it for this device, then open the edition.
+async function unlockCode(){const raw=($('ucode').value||'').trim().toUpperCase();const c=raw.replace(/[^A-Z0-9]/g,'');const m=$('umsg');
+ if(c.length<8){m.textContent='Please type the code from your email, e.g. GOGO-ABCD-EFGH.';return}
+ // try the code as typed, then in the GOGO-XXXX-XXXX shape (Payhip license keys keep their own shape)
+ const tries=[raw];const g=c.replace(/^(GOGO)?([A-Z0-9]{4})([A-Z0-9]{4})$/,'GOGO-$2-$3');if(g!==c&&g!==raw)tries.push(g);m.textContent='Opening...';
+ try{let j=null,key=raw;for(const t of tries){key=t;j=await fetch(GS+'?unlock='+encodeURIComponent(t)+'&dev='+encodeURIComponent(devId())).then(r=>r.json());if(j.ok||j.why==='devices')break}
+  if(j.ok){ls('gg_key',key);ls('gg_paid','1');locked=false;why='';load()}else m.textContent=j.why==='devices'?'This code is already open on 3 devices.':'That code did not work. Check it against your email, or write to gifts@gogoguardians.com.'}
+ catch(e){m.textContent='We could not reach the book just now. Please try again in a minute.'}}
+const load=async()=>{const k=ls('gg_key'),d=ls('gg_dev')||'nodev';
  if(!k){locked=true;why='';render(0);return}
  try{GGLoad.show(['Opening your book...','Waking up Gogo...','Finding page one...'])}catch(e){}
  try{const j=await fetch(GS+'?book=quick&key='+encodeURIComponent(k)+'&dev='+encodeURIComponent(d)).then(r=>r.json());
   if(j.ok&&j.pages&&j.pages.length){PAGES=j.pages}else{locked=true;why=j.why==='devices'?'This code is already open on 3 devices.':'We could not open your code on this device.'}}
  catch(e){locked=true;why='We could not reach the book just now. Please try again in a minute.'}
- try{GGLoad.hide()}catch(e){}render(0)})();
+ try{GGLoad.hide()}catch(e){}render(0)};
+load();
 </script></body></html>
