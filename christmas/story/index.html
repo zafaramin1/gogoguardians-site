@@ -12,7 +12,7 @@ body{margin:0;background:#08080b radial-gradient(ellipse at 50% 0%,#2a0a12 0%,#0
 .app{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .top{width:100%;max-width:1060px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font:600 14px system-ui,sans-serif;color:var(--muted)}
 .top a{color:var(--silver);text-decoration:none;border:1px solid #ffffff2e;border-radius:999px;padding:6px 14px}
-.book{width:100%;max-width:1060px;display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px #ffffff14;min-height:min(560px,72vh)}
+.book{cursor:pointer;width:100%;max-width:1060px;display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px #ffffff14;min-height:min(560px,72vh)}
 .art{position:relative;background:#120c08;overflow:hidden}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .text{position:relative;color:var(--paperInk);padding:clamp(22px,4vw,48px) clamp(20px,4vw,52px);display:flex;flex-direction:column;justify-content:center;border-left:1px solid #e8dcc0}
@@ -50,7 +50,7 @@ h2{font-family:"Cinzel",Georgia,serif;font-size:clamp(22px,3vw,30px);line-height
 @media (prefers-reduced-motion:reduce){.snow{animation:none}.turn{animation:none}.bar i{transition:none}}
 </style></head><body><div class="snow" aria-hidden="true"></div>
 <div class="app">
-<div class="top"><a id="backtop" href="/christmas/">&lsaquo; Back to your gift</a><span>A 5-minute story</span></div>
+<div class="top"><a id="backtop" href="/christmas/">&lsaquo; Back to your gift</a><span>Tap the page to turn it</span></div>
 <div class="book" id="book" aria-live="polite"></div>
 <div class="nav"><button type="button" id="prev" aria-label="Previous page">&lsaquo;</button><div class="bar"><i id="barfill"></i></div><span id="count"></span><button type="button" id="next" aria-label="Next page">&rsaquo;</button></div>
 </div>
@@ -77,11 +77,13 @@ const Q=new URLSearchParams(location.search);
 let back='/christmas/';try{const r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&/^\/christmas\//.test(r.pathname)&&!/\/story\//.test(r.pathname)){back=r.pathname+r.search;sessionStorage.setItem('gg_story_back',back)}else back=sessionStorage.getItem('gg_story_back')||back}catch(e){}
 if(back==='/christmas/'&&Q.get('from')){back='/christmas/?from='+encodeURIComponent(Q.get('from'))+'&c=1'}
 document.getElementById('backtop').href=back+'#claim';
+// Opened from a Christmas gift link (from=KEY) through Dec 31: the full book is free. Anywhere else: the normal buy page.
+const GIFT=!!Q.get('from')&&Date.now()<Date.parse('2027-01-01T05:00:00Z');
 const N=PAGES.length+2;let cur=0;const book=document.getElementById('book');
 function esc(s){return s}
 function render(dir){let h;
  if(cur===0)h='<div class="full"><img src="'+I+'q1-3.jpg" alt=""><span class="eye">A 5-minute Christmas story</span><h1>The Glowing Gift</h1><p>From Gogo Guardians, by Zafar Amin</p><button class="btn" type="button" data-go="next">Start reading</button></div>';
- else if(cur===N-1)h='<div class="full"><img src="'+I+'c03-water-gun-battle.jpg" alt=""><span class="eye">The adventure is just beginning</span><h1>What happens next?</h1><p>Gogo takes Oliver, Jack and their friends to other worlds, with Alibaba and the Forty Thieves. A riddle game unlocks each new world.</p><div><a class="btn" href="'+back+'#claim">Get the whole book, free</a><button class="btn ghost" type="button" data-go="start">Read it again</button></div></div>';
+ else if(cur===N-1)h='<div class="full"><img src="'+I+'c03-water-gun-battle.jpg" alt=""><span class="eye">The adventure is just beginning</span><h1>What happens next?</h1><p>Gogo takes Oliver, Jack and their friends to other worlds, with Alibaba and the Forty Thieves. A riddle game unlocks each new world.</p><div>'+(GIFT?'<a class="btn" href="'+back+'#claim">Get the whole book, free</a>':'<a class="btn" href="/buy/">Get the whole book</a>')+'<button class="btn ghost" type="button" data-go="start">Read it again</button></div></div>';
  else{const p=PAGES[cur-1];h='<div class="art"><img src="'+I+p.img+'" alt=""></div><div class="text"><div class="orn">&#10022; &#10022; &#10022;</div><span class="kick">'+p.k+'</span><h2>'+p.h+'</h2>'+p.p.map(x=>'<p>'+x+'</p>').join('')+'<div class="pg">'+cur+'</div></div>'}
  book.innerHTML=h;book.classList.remove('turn','back');void book.offsetWidth;if(dir)book.classList.add('turn',...(dir<0?['back']:[]));
  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===N-1;
@@ -91,7 +93,8 @@ function render(dir){let h;
  if(window.innerWidth<760&&dir)try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
 function go(d){const n=Math.max(0,Math.min(N-1,cur+d));if(n===cur)return;cur=n;render(d)}
 document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
-book.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='next')go(1);else{cur=0;render(-1)}});
+// Tap the page to turn it: right side forward, left side back (buttons and links keep their own job).
+book.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.go==='next')go(1);else{cur=0;render(-1)}return}if(e.target.closest('a,button'))return;const r=book.getBoundingClientRect();go(e.clientX<r.left+r.width*0.3?-1:1)});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 let sx=null;book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});book.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
 render(0);
