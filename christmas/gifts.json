@@ -46,5 +46,65 @@
     "givers": false,
     "live": true,
     "candleFirst": true
+  },
+  "chenal": {
+    "name": "Chenal Elementary PTO",
+    "title": "A Christmas gift from Chenal Elementary PTO",
+    "tag": "Chenal Elementary PTO",
+    "logo": "",
+    "message": "Merry Christmas from Chenal Elementary PTO. This year our gift to your family is a story to share, and a reason to read together.",
+    "ends": "December 31",
+    "candle": "",
+    "givers": false,
+    "live": true,
+    "candleFirst": false
+  },
+  "childrensresources": {
+    "name": "Children's Resources",
+    "title": "A Christmas gift from Children's Resources",
+    "tag": "Children's Resources",
+    "logo": "",
+    "message": "Merry Christmas from Children's Resources. This year our gift to your family is a story to share, and a reason to read together.",
+    "ends": "December 31",
+    "candle": "",
+    "givers": false,
+    "live": true,
+    "candleFirst": false
+  },
+  "murphy": {
+    "name": "Murphy Christian Academy",
+    "title": "A Christmas gift from Murphy Christian Academy",
+    "tag": "Murphy Christian Academy",
+    "logo": "",
+    "message": "Merry Christmas from Murphy Christian Academy. This year our gift to your family is a story to share, and a reason to read together.",
+    "ends": "December 31",
+    "candle": "",
+    "givers": false,
+    "live": true,
+    "candleFirst": false
+  },
+  "tallavana": {
+    "name": "Tallavana Christian School",
+    "title": "A Christmas gift from Tallavana Christian School",
+    "tag": "Tallavana Christian School",
+    "logo": "",
+    "message": "Merry Christmas from Tallavana Christian School. This year our gift to your family is a story to share, and a reason to read together.",
+    "ends": "December 31",
+    "candle": "",
+    "givers": false,
+    "live": true,
+    "candleFirst": false
+  },
+  "carden": {
+    "name": "Carden School, Pensacola",
+    "title": "A Christmas gift from Carden School, Pensacola",
+    "tag": "Carden School, Pensacola",
+    "logo": "",
+    "message": "Merry Christmas from Carden School, Pensacola. This year our gift to your family is a story to share, and a reason to read together.",
+    "ends": "December 31",
+    "candle": "",
+    "givers": false,
+    "live": true,
+    "candleFirst": false
   }
 }
