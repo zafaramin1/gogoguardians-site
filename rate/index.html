@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><script src="/count.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rate Gogo Guardians</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#07091e;--card:#10132e;--line:#3a2f12;--gold:#f6d27a;--gold2:#d4a537;--ink:#f3e3bd;--muted:#b9ad8c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(ellipse at 50% 0%,#17204a 0%,#07091e 60%);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:24px 16px 48px}
+.wrap{max-width:520px;margin:0 auto}
+h1{font:700 30px/1.2 Georgia,serif;color:var(--gold);margin:6px 0 6px;text-align:center}
+.sub{color:var(--muted);text-align:center;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stars{display:flex;justify-content:center;gap:6px;margin:4px 0 6px}
+.stars button{background:none;border:0;padding:4px;cursor:pointer;font-size:44px;line-height:1;color:#4a4430;transition:transform .12s}
+.stars button.on{color:var(--gold)}.stars button:focus-visible{outline:2px solid var(--gold);border-radius:8px}
+.stars button:active{transform:scale(.9)}
+.hint{text-align:center;color:var(--muted);font-size:15px;min-height:1.4em;margin-bottom:10px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;background:#0b0e24;border:1px solid #4a3d18;border-radius:10px;color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:11px 12px}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.btn{display:block;width:100%;margin-top:18px;background:linear-gradient(#f2cd70,#c9952e);color:#1a1205;border:0;border-radius:12px;padding:14px;font:800 18px system-ui,sans-serif;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.msg{margin-top:12px;text-align:center;color:#ffb4a8;min-height:1.4em}
+.small{font-size:14px;color:var(--muted);text-align:center;margin-top:14px}
+.done{text-align:center}.done .big{font-size:52px}
+a{color:var(--gold)}
+</style></head>
+<body><div class="wrap">
+<h1>Rate Gogo Guardians</h1>
+<p class="sub">For parents, grandparents and teachers. Thirty seconds, and it helps other families find the book.</p>
+<div class="card" id="card">
+ <div class="stars" id="stars" role="radiogroup" aria-label="Your rating"></div>
+ <div class="hint" id="hint">Tap the stars</div>
+ <label for="words">What did your family or class think? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+ <textarea id="words" maxlength="600" placeholder="For example: my 9-year-old asked for one more chapter every night."></textarea>
+ <div class="row">
+  <div><label for="name">First name</label><input id="name" type="text" maxlength="40" autocomplete="given-name"></div>
+  <div><label for="city">City or country</label><input id="city" type="text" maxlength="60"></div>
+ </div>
+ <label for="who">I am a</label>
+ <select id="who"><option>Parent</option><option>Teacher</option><option>Grandparent</option><option>Other adult</option></select>
+ <label class="chk"><input type="checkbox" id="adult"><span>I am an adult (18 or over). We never ask children to fill this in.</span></label>
+ <label class="chk"><input type="checkbox" id="ok"><span>Gogo Guardians may show my rating and words on its website with my first name and city.</span></label>
+ <button class="btn" id="send" type="button">Send my rating</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+<p class="small">We don't ask for your email here. <a href="/">Back to Gogo Guardians</a></p>
+</div>
+<script>
+const GS='https://script.google.com/macros/s/AKfycbwqA1VJG6I0bxBLmsr0cd_okIm-n9G5QW_BHgnLbP3xryLFGm_Zb5sAnifrgrNFGIWGjg/exec';
+const Q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+const WORDS=['','Not for us','It was OK','Good','Really good','We loved it'];
+let stars=0;
+const box=$('stars');
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('role','radio');b.setAttribute('aria-label',i+' star'+(i>1?'s':''));b.onclick=()=>{stars=i;paint()};box.appendChild(b)}
+function paint(){[...box.children].forEach((b,i)=>{b.classList.toggle('on',i<stars);b.setAttribute('aria-checked',String(i+1===stars))});$('hint').textContent=stars?WORDS[stars]:'Tap the stars'}
+try{if(Q.get('who')==='teacher')$('who').value='Teacher'}catch(e){}
+function devId(){try{let d=localStorage.getItem('gg_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('gg_dev',d)}return d}catch(e){return ''}}
+$('send').onclick=async()=>{const m=$('msg');
+ if(!stars){m.textContent='Please tap a star rating first.';return}
+ if(!$('adult').checked){m.textContent='Please confirm you are an adult. Children are never asked to rate.';return}
+ const p=new URLSearchParams({rate:'1',stars:String(stars),words:$('words').value.trim(),name:$('name').value.trim(),city:$('city').value.trim(),who:$('who').value,adult:'1',page:(Q.get('page')||'rate').slice(0,30),from:Q.get('from')||'',k:Q.get('k')||'',dev:devId()});
+ if(!$('ok').checked)p.set('words',($('words').value.trim()+' [private: do not show on site]').slice(0,600));
+ $('send').disabled=true;m.textContent='Sending...';
+ try{const j=await fetch(GS+'?'+p.toString()).then(r=>r.json());
+  if(j.ok){$('card').innerHTML='<div class="done"><div class="big">✨</div><h2 style="font:700 24px Georgia,serif;color:var(--gold);margin:6px 0">Thank you!</h2><p>Your rating means a lot to a small, independent book.</p><p><a href="/">Back to Gogo Guardians</a></p></div>'}
+  else{m.textContent=j.why==='busy'?'Lots of ratings right now. Please try again in a minute.':'Something went wrong. Please try again.';$('send').disabled=false}}
+ catch(e){m.textContent='We could not reach our server just now. Please try again in a minute.';$('send').disabled=false}};
+</script></body></html>
