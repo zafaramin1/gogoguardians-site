@@ -3,7 +3,10 @@
 // ONE place to set the store link. Every Buy button on the site and in the game comes here.
 // If a partner sent the buyer (?p=<Payhip affiliate key>, here or remembered from any page in the last 60 days),
 // the buyer goes to that partner's Payhip link so the sale is credited to them.
-const STORE='https://payhip.com/b/cup6q';
+// ?item=readaloud sends the buyer to the Read-Aloud Edition ($3.99, Payhip pULvT) instead of the full book.
+const RA=new URLSearchParams(location.search).get('item')==='readaloud';
+const PROD=RA?'pULvT':'cup6q';
+const STORE='https://payhip.com/b/'+PROD;
 let key='';
 try{
   const q=new URLSearchParams(location.search).get('p');
@@ -11,11 +14,11 @@ try{
   else{const s=JSON.parse(localStorage.getItem('gogoPartner')||'null');if(s&&Date.now()-s.t<60*864e5)key=s.k;}
 }catch(e){}
 // No partner: straight to Payhip's checkout (skips the product page). Partner: keep Payhip's affiliate link so the sale is credited.
-const URL_=key?STORE+'/'+encodeURIComponent(key):'https://payhip.com/buy?link=cup6q';
+const URL_=key?STORE+'/'+encodeURIComponent(key):'https://payhip.com/buy?link='+PROD;
 // Stripe checkout: off for buyers until it is tested. Testers open /checkout/?pay=stripe once (sticks in that browser; ?pay=payhip undoes it).
 const STRIPE_ON=false;
-let useStripe=STRIPE_ON;
-try{const pq=new URLSearchParams(location.search).get('pay');if(pq==='stripe')localStorage.setItem('gg_pay','stripe');if(pq==='payhip')localStorage.removeItem('gg_pay');if(localStorage.getItem('gg_pay')==='stripe')useStripe=true;}catch(e){}
+let useStripe=STRIPE_ON&&!RA;
+try{const pq=new URLSearchParams(location.search).get('pay');if(pq==='stripe')localStorage.setItem('gg_pay','stripe');if(pq==='payhip')localStorage.removeItem('gg_pay');if(localStorage.getItem('gg_pay')==='stripe'&&!RA)useStripe=true;}catch(e){}
 if(useStripe){
   fetch('https://script.google.com/macros/s/AKfycbwqA1VJG6I0bxBLmsr0cd_okIm-n9G5QW_BHgnLbP3xryLFGm_Zb5sAnifrgrNFGIWGjg/exec?stripe=create'+(key?'&p='+encodeURIComponent(key):''))
     .then(r=>r.json()).then(j=>location.replace(j.ok&&j.url?j.url:URL_)).catch(()=>location.replace(URL_));
@@ -32,4 +35,4 @@ function goStore(u){var done=false;function go(){if(!done){done=true;location.re
 </script>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07091e;color:#f3e3bd;font:17px/1.5 Georgia,serif;text-align:center;padding:20px}h1{color:#f6d27a;font-size:34px;margin:0 0 8px}a{color:#f6d27a}.p{font-size:22px;color:#f6d27a}</style></head>
 <body><div><h1>Gogo Guardians</h1><p class="p"><b><s>$14.95</s> $11.99</b> Christmas price, through Dec 26. Everything included</p><p>Taking you to the secure checkout...<br><a id="go" href="https://payhip.com/buy?link=cup6q">Tap here if it doesn't open</a></p><p><a href="/">Back to the site</a> &middot; <a href="/play/">Play free</a></p></div>
-<script>document.getElementById('go').href=URL_;</script></body></html>
+<script>document.getElementById('go').href=URL_;if(RA)document.querySelector('.p').innerHTML='<b>The Read-Aloud Edition, $3.99</b>';</script></body></html>
