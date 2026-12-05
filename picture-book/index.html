@@ -52,6 +52,8 @@ h2{font-family:"Cinzel",Georgia,serif;font-size:clamp(22px,3vw,30px);line-height
 </style></head><body><div class="snow" aria-hidden="true"></div>
 <div class="app">
 <div class="top"><a href="/play/?open=book" data-candle-back="‹ Back to your Candle">&lsaquo; The full book</a><span>Tap the page to turn it</span></div>
+<script>/* CandleMe holiday gift Candle (?from=candleme, Dec 5 2026): the top link returns to that gift. Back in history if the visitor came from candlemenow.com, else open the gift link. */
+(function(){try{if((new URLSearchParams(location.search).get('from')||'').toLowerCase()!=='candleme')return;var G='https://candlemenow.com/gift/cndl_XR4Q0DYVYzn6',a=document.querySelector('.top a');if(!a)return;a.removeAttribute('data-candle-back');a.href=G;a.textContent='\u2039 Back to your gift';a.addEventListener('click',function(e){try{if(/^https:\/\/([a-z0-9-]+\.)*candlemenow\.com\//i.test(document.referrer)&&history.length>1){e.preventDefault();history.back()}}catch(x){}})}catch(e){}})();</script>
 <div class="book" id="book" aria-live="polite"></div>
 <div class="nav"><button type="button" id="prev" class="pill">&lsaquo; Back</button><span id="count"></span><button type="button" id="next" class="pill turnb">Turn the page &rsaquo;</button></div>
 <div class="nav"><button type="button" class="small" id="mus" aria-pressed="true">&#9835; Music: On</button><button type="button" class="small" id="snd" aria-pressed="true">Page sound: On</button></div>
