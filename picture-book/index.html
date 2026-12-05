@@ -51,7 +51,7 @@ h2{font-family:"Cinzel",Georgia,serif;font-size:clamp(22px,3vw,30px);line-height
 @media (prefers-reduced-motion:reduce){.snow,.art img,.spk,.turn{animation:none}.spk{display:none}.bar i{transition:none}}
 </style></head><body><div class="snow" aria-hidden="true"></div>
 <div class="app">
-<div class="top"><a href="/play/?open=book">&lsaquo; The full book</a><span>Tap the page to turn it</span></div>
+<div class="top"><a href="/play/?open=book" data-candle-back="‹ Back to your Candle">&lsaquo; The full book</a><span>Tap the page to turn it</span></div>
 <div class="book" id="book" aria-live="polite"></div>
 <div class="nav"><button type="button" id="prev" class="pill">&lsaquo; Back</button><span id="count"></span><button type="button" id="next" class="pill turnb">Turn the page &rsaquo;</button></div>
 <div class="nav"><button type="button" class="small" id="mus" aria-pressed="true">&#9835; Music: On</button><button type="button" class="small" id="snd" aria-pressed="true">Page sound: On</button></div>
@@ -64,7 +64,7 @@ var LANG=(function(){try{var q=new URLSearchParams(location.search).get('lang');
 var T=[['The Read-Aloud Edition','Edição para Ler em Voz Alta'],['Gogo Guardians: the Read-Aloud Edition','Gogo Guardians: Edição para Ler em Voz Alta'],
 ['For younger readers, bedtime and story time. The whole adventure in about 15 minutes.','Para leitores mais novos, para a hora de dormir e a hora da história. A aventura inteira em uns 15 minutos.'],
 ['For younger readers, bedtime and story time. The whole adventure in 29 pictures. It comes free with the full book, or get it on its own for $3.99.','Para leitores mais novos, para a hora de dormir e a hora da história. A aventura inteira em 29 imagens. Vem de graça com o livro completo, ou compre só esta edição por US$ 3,99.'],
-['Start reading','Começar a ler'],['Turn the page ›','Virar a página ›'],['‹ Back','‹ Voltar'],['‹ The full book','‹ O livro completo'],['Tap the page to turn it','Toque na página para virar'],
+['Start reading','Começar a ler'],['Turn the page ›','Virar a página ›'],['‹ Back','‹ Voltar'],['‹ The full book','‹ O livro completo'],['‹ Back to your Candle','‹ Voltar ao seu Candle'],['Tap the page to turn it','Toque na página para virar'],
 ['Tap to see the answer','Toque para ver a resposta'],['The End','Fim'],['To be continued...','Continua...'],['Gogo Guardians, Book One. By Zafar Amin.','Gogo Guardians, Livro Um. De Zafar Amin.'],
 ['Read it again','Ler de novo'],['Read the full book','Ler o livro completo'],['Get the full adventure','Conhecer a aventura completa'],['Grown-ups: rate this story ★','Adultos: avaliem esta história ★'],
 ['Opening your book...','Abrindo o seu livro...'],['Open','Abrir'],['Get it for $3.99','Comprar por US$ 3,99'],['Get the full book','Comprar o livro completo'],
@@ -168,4 +168,5 @@ const load=async()=>{const own=ls('gg_key')||ls('gg_rakey');const k=own||(GIFT?'
  catch(e){locked=true;why='We could not reach the book just now. Please try again in a minute.'}
  try{GGLoad.hide()}catch(e){}render(0)};
 load();
-</script></body></html>
+</script><script src="/candle-back.js"></script>
+</body></html>

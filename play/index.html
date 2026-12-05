@@ -987,7 +987,7 @@ body.rvopen .speech,body.rvopen .gtab{visibility:hidden}
 </style>
 <div class="app">
   <header class="top">
-    <div class="tl"><a class="mock" href="/" style="text-decoration:none">&larr; Website</a></div>
+    <div class="tl"><a class="mock" href="/" data-candle-back="← Back to your Candle" style="text-decoration:none">&larr; Website</a></div>
     <div class="tc"><span class="goal" id="goal"><span class="gtxt" id="gtxt">Collect 25 to unlock the Elderstone card</span><span class="gbar"><i id="gfill"></i><span class="coins" id="coins"></span></span></span><span class="gems" aria-live="polite"><svg class="gemi"><use href="#gem"/></svg><span id="gemCount">0</span></span></div>
     <div class="tr"><button class="mswitch on" id="mswitch" type="button" aria-pressed="true" aria-label="Music on or off"><span class="mn">♫</span><span class="mlbl"><b>MUSIC</b><em>ON</em></span></button><button class="vswitch on" id="vswitch" type="button" aria-pressed="true" aria-label="Elderstone's voice"><span class="lamp"><i></i></span><span class="vlbl"><b>VOICE</b><em id="vstate">ON</em></span></button></div>
   </header>
@@ -2243,5 +2243,6 @@ document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.
 </script>
 <script>/* Direct link to the page-turning book: /play/?open=book */if(/[?&]open=book\b/.test(location.search))addEventListener("load",function(){setTimeout(function(){try{BOOK.open(0)}catch(e){}},400)});</script>
 <script>/* Page-turn sound switch (remembered on this device) */(function(){var b=document.getElementById("fsnd");if(!b)return;function on(){try{return localStorage.getItem("gg_flipsnd")!=="0"}catch(e){return true}}function paint(){var o=on();b.textContent="Page sound: "+(o?"On":"Off");b.setAttribute("aria-pressed",o?"true":"false")}b.onclick=function(){try{localStorage.setItem("gg_flipsnd",on()?"0":"1")}catch(e){}paint()};paint()})();</script>
+<script src="/candle-back.js"></script>
 </body>
 </html>
