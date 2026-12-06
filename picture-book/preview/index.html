@@ -179,10 +179,12 @@ async function unlockCode(){const raw=($('ucode').value||'').trim().toUpperCase(
  catch(e){m.textContent='We could not reach the book just now. Please try again in a minute.'}}
 // A gift link (?from=tutorabc) opens this short book free for that organization's families, through the gift's end date. The full book still needs a code.
 const GIFT=(new URLSearchParams(location.search).get('from')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'');let FREE='';const RAONLY=()=>!ls('gg_key')&&!!ls('gg_rakey');
-const load=async()=>{const own=ls('gg_key')||ls('gg_rakey');const k=own||(GIFT?'gift:'+GIFT:''),d=ls('gg_dev')||'nodev';
- if(!k){locked=true;why='';render(0);return}
+// A gift link opens the gift view (giver, intermission, offer lines) even on a phone that already holds a code, so it looks the way families see it; if the gift is closed, the phone's own code opens it. Dec 6 2026.
+const load=async()=>{const own0=ls('gg_key')||ls('gg_rakey'),d=ls('gg_dev')||'nodev';const keys=[];if(GIFT)keys.push('gift:'+GIFT);if(own0)keys.push(own0);
+ if(!keys.length){locked=true;why='';render(0);return}
  try{GGLoad.show(['Opening your book...','Waking up Gogo...','Finding page one...'])}catch(e){}
- try{const j=await fetch(GS+'?book=quick&key='+encodeURIComponent(k)+'&dev='+encodeURIComponent(d)+(LANG==='pt'?'&lang=pt':'')).then(r=>r.json());
+ try{let j=null,k='';for(k of keys){j=await fetch(GS+'?book=quick&key='+encodeURIComponent(k)+'&dev='+encodeURIComponent(d)+(LANG==='pt'?'&lang=pt':'')).then(r=>r.json());if(j.ok&&j.pages&&j.pages.length)break}
+  const own=k.indexOf('gift:')===0?'':k;
   if(j.ok&&j.pages&&j.pages.length){PAGES=j.pages;FREE=j.free&&!own?j.free:'';if((FREE||RAONLY())&&PAGES.length>13)PAGES.splice(13,0,{mid:1})}else{locked=true;why=j.why==='devices'?'This code is already open on 3 devices.':'We could not open your code on this device.'}}
  catch(e){locked=true;why='We could not reach the book just now. Please try again in a minute.'}
  try{GGLoad.hide()}catch(e){}render(0)};
