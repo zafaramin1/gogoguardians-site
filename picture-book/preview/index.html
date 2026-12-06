@@ -54,6 +54,8 @@ h2{font-family:"Cinzel",Georgia,serif;font-size:clamp(22px,3vw,30px);line-height
 </style></head><body><div class="snow" aria-hidden="true"></div>
 <div class="app">
 <div class="top"><a href="/play/?open=book" data-candle-back="‹ Back to your Candle">&lsaquo; The full book</a><span>Tap the page to turn it</span></div>
+<script>/* Partner Candles (Dec 6 2026): the top link returns to the partner's own Candle. Brazil / Magalu: "Voltar ao seu Candle" goes to Magalu's Candle (back in history if the visitor came from candlemenow.com). */
+(function(){try{var C={brasil:'https://candlemenow.com/k/cndl_aw5nsV27QkuA',magalu:'https://candlemenow.com/k/cndl_aw5nsV27QkuA'},f=(new URLSearchParams(location.search).get('from')||'').toLowerCase(),G=C[f];if(!G)return;var OK=/^https:\/\/([a-z0-9-]+\.)*candlemenow\.com\//i,a=document.querySelector('.top a');if(!a)return;a.removeAttribute('data-candle-back');a.href=G;a.textContent='\u2039 Back to your Candle';a.addEventListener('click',function(e){try{if(OK.test(document.referrer)&&history.length>1){e.preventDefault();history.back()}}catch(x){}})}catch(e){}})();</script>
 <script>/* CandleMe holiday gifts (Dec 5 2026): candleme, ey (EY), kollaras (KTC). The top link reads "Back to your gift".
    Tap: back in history if the visitor came from candlemenow.com, else the Candle passed as ?candle=, else that gift's own Candle link. */
 var HOLI={candleme:'https://candlemenow.com/gift/cndl_XR4Q0DYVYzn6',ey:'https://candlemenow.com/gift/cndl_XR4Q0DYVYzn6?by=EY',kollaras:'https://candlemenow.com/gift/cndl_XR4Q0DYVYzn6?by=KTC'};
@@ -114,7 +116,9 @@ function MID(){return PAGES?PAGES.findIndex(p=>p.mid):-1}
 function num(c){const m=MID();return c-(m>=0&&c-1>m?1:0)}
 function total(){return PAGES.length-(MID()>=0?1:0)}
 function saved(){const v=parseInt(ls(PK())||'0',10);return v>1&&v<N()-1?v:0}
-function offer(){if(!(FREE||RAONLY()))return '';return '<p class="quiet"><a href="/buy/">Want the whole adventure? Get the full book</a></p>'+(GIFT==='tutorabc'?'<p class="quiet"><a href="https://www.tutorabc.com/?s=44668" target="_blank" rel="noopener">Explore TutorABC\'s programs for kids and adults</a></p>':'')}
+// Magalu / Brazil gift stays pure: no Intermission, no offer lines (Zafar, Dec 6 2026).
+function PURE(){return GIFT==='brasil'||GIFT==='magalu'}
+function offer(){if(!(FREE||RAONLY())||PURE())return '';return '<p class="quiet"><a href="/buy/">Want the whole adventure? Get the full book</a></p>'+(GIFT==='tutorabc'?'<p class="quiet"><a href="https://www.tutorabc.com/?s=44668" target="_blank" rel="noopener">Explore TutorABC\'s programs for kids and adults</a></p>':'')}
 function giftBack(){const a=document.querySelector('.top a');return a&&/gift|Candle|presente/.test(a.textContent)?'<a class="btn ghost" href="'+a.href+'">Back to your gift</a>':''}
 function pauseCard(){return '<div class="full"><img src="'+I+'q1-3.jpg" alt=""><span class="eye">Paused</span><h1>Your place is saved</h1><p>Come back any time on this phone and you will pick up right here.</p><div><button class="btn" type="button" data-go="resume">Keep reading</button>'+giftBack()+'</div>'+offer()+'</div>'}
 function cover(){
@@ -192,7 +196,7 @@ const load=async()=>{const own0=ls('gg_key')||ls('gg_rakey'),d=ls('gg_dev')||'no
  try{GGLoad.show(['Opening your book...','Waking up Gogo...','Finding page one...'])}catch(e){}
  try{let j=null,k='';for(k of keys){j=await fetch(GS+'?book=quick&key='+encodeURIComponent(k)+'&dev='+encodeURIComponent(d)+(LANG==='pt'?'&lang=pt':'')).then(r=>r.json());if(j.ok&&j.pages&&j.pages.length)break}
   const own=k.indexOf('gift:')===0?'':k;
-  if(j.ok&&j.pages&&j.pages.length){PAGES=j.pages;addQ(PAGES);FREE=j.free&&!own?j.free:'';if((FREE||RAONLY())&&PAGES.length>13)PAGES.splice(13,0,{mid:1})}else{locked=true;why=j.why==='devices'?'This code is already open on 3 devices.':'We could not open your code on this device.'}}
+  if(j.ok&&j.pages&&j.pages.length){PAGES=j.pages;addQ(PAGES);FREE=j.free&&!own?j.free:'';if((FREE||RAONLY())&&!PURE()&&PAGES.length>13)PAGES.splice(13,0,{mid:1})}else{locked=true;why=j.why==='devices'?'This code is already open on 3 devices.':'We could not open your code on this device.'}}
  catch(e){locked=true;why='We could not reach the book just now. Please try again in a minute.'}
  try{GGLoad.hide()}catch(e){}render(0)};
 load();

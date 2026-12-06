@@ -52,6 +52,8 @@ h2{font-family:"Cinzel",Georgia,serif;font-size:clamp(22px,3vw,30px);line-height
 </style></head><body><div class="snow" aria-hidden="true"></div>
 <div class="app">
 <div class="top"><a href="/play/?open=book" data-candle-back="‹ Back to your Candle">&lsaquo; The full book</a><span>Tap the page to turn it</span></div>
+<script>/* Partner Candles (Dec 6 2026): the top link returns to the partner's own Candle. Brazil / Magalu: "Voltar ao seu Candle" goes to Magalu's Candle (back in history if the visitor came from candlemenow.com). */
+(function(){try{var C={brasil:'https://candlemenow.com/k/cndl_aw5nsV27QkuA',magalu:'https://candlemenow.com/k/cndl_aw5nsV27QkuA'},f=(new URLSearchParams(location.search).get('from')||'').toLowerCase(),G=C[f];if(!G)return;var OK=/^https:\/\/([a-z0-9-]+\.)*candlemenow\.com\//i,a=document.querySelector('.top a');if(!a)return;a.removeAttribute('data-candle-back');a.href=G;a.textContent='\u2039 Back to your Candle';a.addEventListener('click',function(e){try{if(OK.test(document.referrer)&&history.length>1){e.preventDefault();history.back()}}catch(x){}})}catch(e){}})();</script>
 <script>/* CandleMe holiday gifts (Dec 5 2026): candleme, ey (EY), kollaras (KTC). The top link reads "Back to your gift".
    Tap: back in history if the visitor came from candlemenow.com, else the Candle passed as ?candle=, else that gift's own Candle link. */
 var HOLI={candleme:'https://candlemenow.com/gift/cndl_XR4Q0DYVYzn6',ey:'https://candlemenow.com/gift/cndl_XR4Q0DYVYzn6?by=EY',kollaras:'https://candlemenow.com/gift/cndl_XR4Q0DYVYzn6?by=KTC'};
