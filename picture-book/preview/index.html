@@ -34,6 +34,7 @@ h2{font-family:"Cinzel",Georgia,serif;font-size:clamp(22px,3vw,30px);line-height
 .full h1{font-family:"Cinzel",Georgia,serif;font-size:clamp(34px,7vw,56px);line-height:1.1;margin:6px 0 8px;background:linear-gradient(180deg,#fff 0%,#f3e3b5 50%,#c99a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .full p{margin:0 0 6px;color:var(--silver);font-style:italic}
 .btn{display:inline-block;border:0;cursor:pointer;margin:14px 6px 0;background:linear-gradient(180deg,#fbe7a8,#d9a441 55%,#a8721e);color:#1b1608;font:800 18px system-ui,sans-serif;padding:15px 26px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(217,164,65,.3)}
+.text .ask{font-weight:700;color:#8a2a1c;margin-top:10px}
 .quiet{margin:10px 0 0!important;font-style:normal!important;font-size:15px}.quiet a{color:#f3e3b5;text-decoration:underline;text-underline-offset:3px}
 .btn.ghost{background:transparent;border:1.5px solid #9aa3b0;color:var(--silver);box-shadow:none;font-size:16px}
 .msg{font:600 15px system-ui,sans-serif;color:#ffd7a0;min-height:1.4em}
@@ -103,6 +104,12 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorag
 function N(){return (PAGES?PAGES.length:0)+2}
 // Dec 5 2026: halfway intermission page + Pause card, both with a quiet offer line; the place is saved on this phone.
 let PAUSED=false;const PK=()=>'gg_pbplace_'+(GIFT||'own');
+// Dec 6 2026 (Zafar: all 6): six more ask-and-answer pages. i = page in the server's list (0 = page 1). cut = words moved behind the tap.
+const QX={en:{1:{cut:' “An <b>egg</b>,” said Jack.',a:'“An <b>egg</b>,” said Jack.'},2:{q:'Who is the man in the blue turban?',a:'Gogo is not telling yet. Keep reading: he comes back!'},8:{q:'Lumina says darkness may fall, but...?',a:'...the dawn always breaks.'},15:{q:'Why does Lily set five plates when only three people are eating?',a:'She is keeping places ready for Oliver and Jack.'},20:{cut:' “ALIBABA!” roared the thieves, and even the lizards hissed it.',a:'“ALIBABA!” roared the thieves, and even the lizards hissed it.'},22:{q:'Oliver stops instead of rushing. What does Mom always say?',a:'Look before you jump!'}},
+ pt:{1:{cut:' “Um <b>ovo</b>”, disse o Jack.',a:'“Um <b>ovo</b>”, disse o Jack.'},2:{q:'Quem é o homem de turbante azul?',a:'O Gogo ainda não vai contar. Continue lendo: ele vai voltar!'},8:{q:'A Lumina diz que a escuridão pode cair, mas...?',a:'...o amanhecer sempre chega.'},15:{q:'Por que a Lily coloca cinco pratos se só três pessoas vão comer?',a:'Ela está guardando o lugar do Oliver e do Jack.'},20:{cut:' “ALIBABÁ!”, rugiram os ladrões, e até os lagartos sibilaram junto.',a:'“ALIBABÁ!”, rugiram os ladrões, e até os lagartos sibilaram junto.'},22:{q:'O Oliver para em vez de correr. O que a mamãe sempre diz?',a:'Olhe antes de pular!'}}};
+function addQ(list){const m=QX[LANG==='pt'?'pt':'en'];Object.keys(m).forEach(i=>{const pg=list[+i],x=m[i];if(!pg||pg.a)return;
+ if(x.cut){const j=pg.p.findIndex(t=>t.indexOf(x.cut)>=0);if(j<0)return;pg.p=pg.p.slice();pg.p[j]=pg.p[j].replace(x.cut,'')}
+ if(x.q)pg.q=x.q;pg.a=x.a})}
 function MID(){return PAGES?PAGES.findIndex(p=>p.mid):-1}
 function num(c){const m=MID();return c-(m>=0&&c-1>m?1:0)}
 function total(){return PAGES.length-(MID()>=0?1:0)}
@@ -119,7 +126,7 @@ function render(dir){let h;const n=N();
  else if(cur===n-1)h='<div class="full"><img src="'+I+'c21-a-promise-before-the-portal.jpg" alt=""><span class="eye">The End</span><h1>To be continued...</h1><p>Gogo Guardians, Book One. By Zafar Amin.</p><div><a class="btn" href="'+(FREE||RAONLY()?'/buy/':'/play/?open=book')+'">'+(FREE||RAONLY()?'Get the full adventure':'Read the full book')+'</a><button class="btn ghost" type="button" data-go="start">Read it again</button></div><p style="margin-top:14px"><a href="/rate/?page=readaloud'+(GIFT?'&from='+GIFT:'')+'" style="color:#f6d27a;font-weight:700">Grown-ups: rate this story ★</a></p></div>';
  else if(PAGES[cur-1].mid)h='<div class="full"><img src="'+I+'c10-alibaba-protects-the-guardians.jpg" alt=""><span class="eye">Intermission</span><h1>Halfway through the adventure</h1><p>Keep going, or stop here for tonight. Your place is saved on this phone.</p><div><button class="btn" type="button" data-go="next">Keep reading</button></div>'+offer()+'</div>';
  else{const p=PAGES[cur-1];const sp=[[5,5,0],[90,6,1.6]].map(a=>'<i class="spk" style="left:'+a[0]+'%;top:'+a[1]+'%;animation-delay:'+a[2]+'s"></i>').join('');
-  h='<div class="art"><img src="'+I+p.img+'" alt="">'+sp+'</div><div class="text"><div class="orn">&#10022; &#10022; &#10022;</div><span class="kick">'+p.k+'</span><h2>'+p.h+'</h2>'+p.p.map(x=>'<p>'+x+'</p>').join('')+(p.a?'<button class="reveal" type="button" data-go="reveal">Tap to see the answer</button><p class="answer" hidden>'+p.a+'</p>':'')+'<div class="pg">'+num(cur)+'</div></div>'}
+  h='<div class="art"><img src="'+I+p.img+'" alt="">'+sp+'</div><div class="text"><div class="orn">&#10022; &#10022; &#10022;</div><span class="kick">'+p.k+'</span><h2>'+p.h+'</h2>'+p.p.map(x=>'<p>'+x+'</p>').join('')+(p.q?'<p class="ask">'+p.q+'</p>':'')+(p.a?'<button class="reveal" type="button" data-go="reveal">Tap to see the answer</button><p class="answer" hidden>'+p.a+'</p>':'')+'<div class="pg">'+num(cur)+'</div></div>'}
  book.innerHTML=h;book.classList.remove('turn','back');void book.offsetWidth;if(dir)book.classList.add('turn',...(dir<0?['back']:[]));
  $('prev').disabled=cur===0;$('next').disabled=!PAGES||cur===n-1;
  $('count').textContent=PAUSED?'Paused':cur===0?'Cover':cur===n-1?'The End':(PAGES[cur-1].mid?'Halfway':num(cur)+' / '+total());
@@ -185,7 +192,7 @@ const load=async()=>{const own0=ls('gg_key')||ls('gg_rakey'),d=ls('gg_dev')||'no
  try{GGLoad.show(['Opening your book...','Waking up Gogo...','Finding page one...'])}catch(e){}
  try{let j=null,k='';for(k of keys){j=await fetch(GS+'?book=quick&key='+encodeURIComponent(k)+'&dev='+encodeURIComponent(d)+(LANG==='pt'?'&lang=pt':'')).then(r=>r.json());if(j.ok&&j.pages&&j.pages.length)break}
   const own=k.indexOf('gift:')===0?'':k;
-  if(j.ok&&j.pages&&j.pages.length){PAGES=j.pages;FREE=j.free&&!own?j.free:'';if((FREE||RAONLY())&&PAGES.length>13)PAGES.splice(13,0,{mid:1})}else{locked=true;why=j.why==='devices'?'This code is already open on 3 devices.':'We could not open your code on this device.'}}
+  if(j.ok&&j.pages&&j.pages.length){PAGES=j.pages;addQ(PAGES);FREE=j.free&&!own?j.free:'';if((FREE||RAONLY())&&PAGES.length>13)PAGES.splice(13,0,{mid:1})}else{locked=true;why=j.why==='devices'?'This code is already open on 3 devices.':'We could not open your code on this device.'}}
  catch(e){locked=true;why='We could not reach the book just now. Please try again in a minute.'}
  try{GGLoad.hide()}catch(e){}render(0)};
 load();
