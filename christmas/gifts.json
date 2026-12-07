@@ -106,5 +106,30 @@
     "givers": false,
     "live": true,
     "candleFirst": false
+  },
+  "bayaan": {
+    "name": "Bayaan Academy",
+    "title": "A gift from Bayaan Academy",
+    "tag": "Bayaan Academy",
+    "logo": "",
+    "message": "A gift from Bayaan Academy to your family: a story to share, and a reason to read together.",
+    "ends": "December 31",
+    "candle": "",
+    "givers": false,
+    "live": true,
+    "candleFirst": false,
+    "xmas": false
+  },
+  "tjms": {
+    "name": "Thomas Jefferson Middle School PTA",
+    "title": "A Christmas gift from the Thomas Jefferson Middle School PTA",
+    "tag": "TJMS PTA",
+    "logo": "",
+    "message": "Happy holidays from the TJMS PTA. This year our gift to your family is a story to share, and a reason to read together.",
+    "ends": "December 31",
+    "candle": "",
+    "givers": false,
+    "live": true,
+    "candleFirst": false
   }
 }

@@ -151,7 +151,7 @@ let sx=null;book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{pas
 
 // ---- sound: Christmas carols in season (Dec 1 to Jan 6), the book's music the rest of the year ----
 let MUS=ls('gg_pbmus')!=='0',SND=ls('gg_flipsnd')!=='0',AC=null,started=false,loopT=null,bgA=null;
-function season(){const d=new Date(),m=d.getMonth(),day=d.getDate();return m===11||(m===0&&day<=6)}
+function season(){try{if(localStorage.getItem('gg_noxmas')==='1')return false}catch(e){}const d=new Date(),m=d.getMonth(),day=d.getDate();return m===11||(m===0&&day<=6)}
 const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};function hz(n){const m=n.match(/^([A-G])(#?)(\d)$/);return 440*Math.pow(2,(12*(+m[3]+1)+NOTE[m[1]]+(m[2]?1:0)-69)/12)}
 function S(str){return str.trim().split(/\s+/).map(t=>{const [n,b]=t.split(':');return [n,+b]})}
 // public-domain carols, as simple music-box melodies (recorded into carols.mp3: Jingle Bells, Silent Night, Deck the Halls, We Wish You a Merry Christmas)

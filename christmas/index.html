@@ -209,16 +209,17 @@ const via=(Q.get('via')||'').replace(/[^A-Za-z .'-]/g,'').replace(/\s+/g,' ').tr
 if(via){try{const p=document.createElement('p');p.className='via';p.textContent='Passed on to you by '+via;document.querySelector('.eyebrow').after(p)}catch(e){}}
 function clean(v,n){return (v||'').replace(/[^A-Za-z .'-]/g,'').replace(/\s+/g,' ').trim().slice(0,n)}
 function passLink(){const u=new URL('/christmas/',location.origin);u.searchParams.set('from',k);u.searchParams.set('c','1');const t=clean($('pto').value,30),n=clean($('pname').value,30);if(t)u.searchParams.set('to',t);if(n)u.searchParams.set('via',n);return u.toString()}
-function passText(){const t=clean($('pto').value,30),n=clean($('pname').value,30);return 'Merry Christmas'+(t?', '+t:'')+'! '+(n?n+' is passing on':'Here is')+' a free Christmas gift for your family: Gogo Guardians, an illustrated adventure with a riddle game for ages 7 to 13. Open your gift here: '+passLink()+(g&&g.ends?' (free until '+g.ends+')':'')}
+const XM=()=>!(g&&g.xmas===false);
+function passText(){const t=clean($('pto').value,30),n=clean($('pname').value,30);return (XM()?'Merry Christmas':'Hello')+(t?', '+t:'')+'! '+(n?n+' is passing on':'Here is')+' a free '+(XM()?'Christmas ':'')+'gift for your family: Gogo Guardians, an illustrated adventure with a riddle game for ages 7 to 13. Open your gift here: '+passLink()+(g&&g.ends?' (free until '+g.ends+')':'')}
 function pmsg(t){$('pmsg').textContent=t}
 $('pwa').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(passText())};
 $('psms').onclick=()=>{location.href='sms:?&body='+encodeURIComponent(passText())};
 $('pmail').onclick=()=>{const list=($('pmails').value||'').split(/[\s,;]+/).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)).slice(0,50);
- const subj='A Christmas gift for your family';const body=passText();
+ const subj=XM()?'A Christmas gift for your family':'A gift for your family';const body=passText();
  const head=list.length>1?'mailto:?bcc='+encodeURIComponent(list.join(','))+'&':'mailto:'+(list[0]?encodeURIComponent(list[0]):'')+'?';
  location.href=head+'subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
  pmsg(list.length>1?'Your email app opens with '+list.length+' people in BCC, so they do not see each other.':'')};
-if(navigator.share){$('pmore').classList.remove('hidden');$('pmore').onclick=()=>{navigator.share({title:'A Christmas gift for your family',text:passText()}).catch(()=>{})}}
+if(navigator.share){$('pmore').classList.remove('hidden');$('pmore').onclick=()=>{navigator.share({title:XM()?'A Christmas gift for your family':'A gift for your family',text:passText()}).catch(()=>{})}}
 $('pcopy').onclick=async()=>{try{await navigator.clipboard.writeText(passText());pmsg('Copied. Paste it anywhere.')}catch(e){prompt('Copy this:',passText())}};
 const STEPS=['off-lid','off-pL','off-pR','off-pB'];let step=0,opening=false;
 function finish(){if(opening)return;opening=true;const st=$('stage');st.classList.add('open');$('before').classList.add('hidden');$('tapnote').style.opacity='0';setTimeout(()=>reveal(false),1400)}
@@ -244,8 +245,9 @@ $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn'
  if(g&&g.live&&g.candle&&g.candleFirst&&Q.get('c')!=='1'){location.replace(g.candle);return}
  GGLoad.hide();
  if(!g||!g.live){$('note').textContent='This gift comes through the person or organization that sent it to you. If your link does not open, write to us and we will help.';$('before').innerHTML='<a class="btn red" href="mailto:gifts@gogoguardians.com?subject=Gogo%20Guardians%20Christmas%20gift">Write to gifts@gogoguardians.com</a>';$('stage').classList.add('hidden');return}
+ if(g.xmas===false){try{localStorage.setItem('gg_noxmas','1')}catch(e){}document.querySelector('.eyebrow').textContent=to?'Hello, '+to:'A gift for you';$('stage').setAttribute('aria-label','A gold gift box with a red satin ribbon');document.querySelectorAll('.small').forEach(x=>{x.textContent=x.textContent.replace('free Christmas gift','free gift')});$('storybtn').classList.add('hidden')}
  let signer='';if(!by&&g.by){by=g.by;signer=g.byTitle||''}
- const t=by?('A Christmas gift from '+by+(g.byJoin?g.byJoin:' at ')+g.name):(g.title||('A Christmas gift from '+g.name));
+ const t=by?('A Christmas gift from '+by+(g.byJoin?g.byJoin:' at ')+g.name):(g.title||((g.xmas===false?'A gift from ':'A Christmas gift from ')+g.name));
  document.title=t+' - Gogo Guardians';$('title').textContent=t;
  if(g.message){const n=$('note');n.textContent='“'+g.message+'”';if(by){const sm=document.createElement('small');sm.textContent='From '+by+', '+(signer?signer+', ':'')+g.name;n.appendChild(sm)}}
  if(g.logo){const o=$('orglogo'),oi=document.createElement('img');oi.src=g.logo;oi.alt=g.name;o.appendChild(oi);if(g.logoBg!=='dark')o.classList.add('light');o.classList.remove('hidden')}
