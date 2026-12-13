@@ -1,0 +1,196 @@
+/* Book loading screen (owner, 2026-12-13), loaded by book-loader.js.
+   Two approved designs from the "CandleMe Book Loading Gallery" prototype:
+   - .bkl--gogo  "Pages of Wonder" (No. 05): GoGo interactive books and games.
+   - .bkl--folio "Midnight Folio" (No. 09): corporate books and every other gift book.
+   Sizes, colors and keyframes are copied from the prototype's full screen preview
+   (frame up to 650px, scene scaled 1.5). Do not restyle without the owner's go. */
+
+.bkl {
+  --bg: #111e32;
+  --glow: #304c70;
+  --accent: #c5d5e8;
+  position: fixed;
+  inset: 0;
+  z-index: 2147482999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: #e9e8e4;
+  font: 15px system-ui, sans-serif;
+  background: radial-gradient(ellipse at 50% 43%, var(--glow), var(--bg) 62%, #080b10);
+  transition: opacity 0.22s ease;
+}
+.bkl--gogo { --bg: #172b25; --glow: #3a7356; --accent: #e6d6a0; }
+.bkl--folio { --bg: #111e32; --glow: #304c70; --accent: #c5d5e8; }
+.bkl *, .bkl *::before, .bkl *::after { box-sizing: border-box; }
+.bkl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse, transparent 40%, #0006);
+}
+.bkl.bkl-out { opacity: 0; pointer-events: none; }
+
+/* The art and caption fade in a moment after the screen appears, so a book that is
+   ready almost at once never flashes the animation. The hide is never delayed. */
+.bkl-frame {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 650px);
+  height: min(75vh, 650px);
+  animation: bkl-appear 0.3s ease-out 0.12s both;
+}
+.bkl-scene {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  /* The prototype's full screen preview scaled the scene 1.5x with `scale`, which also scaled
+     its centering offset and pushed the book up and left; scaling inside the transform keeps the
+     same 1.5x size, centered. */
+  transform: translate(-50%, -50%) scale(1.5);
+  display: grid;
+  place-items: center;
+  perspective: 650px;
+}
+.bkl-openbook {
+  position: absolute;
+  width: 138px;
+  height: 96px;
+  background: linear-gradient(90deg, #e4d3ae, #fff7e5 47%, #857b65 50%, #fff7e5 53%, #e4d3ae);
+  border-radius: 6px;
+  box-shadow: 0 10px 0 -5px var(--accent), 0 20px 40px #0008;
+}
+.bkl-page {
+  position: absolute;
+  width: 68px;
+  height: 94px;
+  left: 50%;
+  top: 28px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #a99b7b, #fff4d9 20%, #e8d8b7);
+  border-radius: 0 5px 5px 0;
+  animation: bkl-turn 3s ease-in-out infinite;
+  box-shadow: 0 0 15px #0004;
+}
+/* Same selectors as the prototype: the open book is child 1, the pages are 2 to 4. */
+.bkl-page:nth-child(2) { animation-delay: 0.45s; }
+.bkl-page:nth-child(3) { animation-delay: 0.9s; }
+.bkl-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 9px var(--accent);
+  left: 50%;
+  top: 50%;
+  animation: bkl-orbit var(--t) linear infinite;
+  transform-origin: 0 0;
+  animation-delay: var(--d);
+}
+
+.bkl-caption {
+  position: absolute;
+  bottom: 32px;
+  left: 0;
+  width: 100%;
+  padding: 0 16px;
+  text-align: center;
+  z-index: 2;
+}
+.bkl-logo {
+  display: block;
+  max-width: 160px;
+  max-height: 32px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+.bkl-brand {
+  font: 10px system-ui, sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.bkl-message {
+  font: 20px Georgia, serif;
+  letter-spacing: 0.02em;
+  color: #e9e8e4;
+}
+.bkl-line {
+  width: 80px;
+  height: 2px;
+  background: #ffffff20;
+  margin: 16px auto 0;
+  overflow: hidden;
+}
+.bkl-line::before {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--accent);
+  animation: bkl-progress 2s ease-in-out infinite;
+}
+.bkl-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, #fff2 49%, transparent 63%);
+  animation: bkl-sweep 4s infinite;
+  pointer-events: none;
+}
+
+/* Error and slow states: the line gives way to two plain choices. */
+.bkl-actions { display: none; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.bkl-error .bkl-actions, .bkl-slow .bkl-actions { display: flex; }
+.bkl-error .bkl-line { display: none; }
+.bkl-error .bkl-scene *, .bkl-error .bkl-sweep { animation-play-state: paused; }
+.bkl-actions button {
+  font: 15px system-ui, sans-serif;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 16px;
+  min-height: 44px;
+  background: transparent;
+  color: #e9e8e4;
+  cursor: pointer;
+}
+.bkl-actions button:first-child { background: var(--accent); color: #171717; }
+.bkl-actions button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.bkl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes bkl-appear { from { opacity: 0; } }
+@keyframes bkl-turn {
+  0%, 15% { transform: rotateY(0); }
+  65%, 100% { transform: rotateY(-178deg); }
+}
+@keyframes bkl-orbit {
+  from { transform: rotate(0deg) translateX(var(--r)); }
+  to { transform: rotate(360deg) translateX(var(--r)); }
+}
+@keyframes bkl-sweep {
+  0% { transform: translateX(-100%); }
+  70%, 100% { transform: translateX(100%); }
+}
+@keyframes bkl-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+/* Reduce Motion: a still open book, no turning, orbiting, sweep or fades. */
+@media (prefers-reduced-motion: reduce) {
+  .bkl, .bkl * , .bkl *::before, .bkl *::after { animation: none !important; transition: none !important; }
+  .bkl-particle { transform: rotate(calc(var(--i) * 30deg)) translateX(var(--r)); }
+}
