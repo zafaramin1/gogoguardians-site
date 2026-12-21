@@ -242,8 +242,8 @@ $('trailerbtn').onclick=()=>{$('film').classList.remove('hidden');$('trailerbtn'
  let all={};try{all=await fetch('/christmas/gifts.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
  g=all[k];
  // Candle first (switched on per key with candleFirst in gifts.json): the Candle links back here with c=1.
- var fromCandle=/candlemenow\.com|iddas\.tech/.test(document.referrer||'');var sent=false;try{sent=sessionStorage.getItem('gogoCandleSent')==='1'}catch(e){}
- if(g&&g.live&&g.candle&&g.candleFirst&&Q.get('c')!=='1'&&!fromCandle&&!sent){try{sessionStorage.setItem('gogoCandleSent','1')}catch(e){}location.replace(g.candle);return}
+ var fromCandle=/candlemenow\.com|iddas\.tech/.test(document.referrer||'');var sent=false;try{sent=Date.now()-Number(localStorage.getItem('gogoCandleSentAt')||0)<6*3600*1000}catch(e){}
+ if(g&&g.live&&g.candle&&g.candleFirst&&Q.get('c')!=='1'&&!fromCandle&&!sent){try{localStorage.setItem('gogoCandleSentAt',String(Date.now()))}catch(e){}location.replace(g.candle);return}
  GGLoad.hide();
  if(!g||!g.live){$('note').textContent='This gift comes through the person or organization that sent it to you. If your link does not open, write to us and we will help.';$('before').innerHTML='<a class="btn red" href="mailto:gifts@gogoguardians.com?subject=Gogo%20Guardians%20Christmas%20gift">Write to gifts@gogoguardians.com</a>';$('stage').classList.add('hidden');return}
  if(g.xmas===false){try{localStorage.setItem('gg_noxmas','1')}catch(e){}document.querySelector('.eyebrow').textContent=to?'Hello, '+to:'A gift for you';$('stage').setAttribute('aria-label','A gold gift box with a red satin ribbon');document.querySelectorAll('.small').forEach(x=>{x.textContent=x.textContent.replace('free Christmas gift','free gift')});$('storybtn').classList.add('hidden')}
