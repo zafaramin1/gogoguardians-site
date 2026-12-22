@@ -2,7 +2,7 @@
 <title>A gift for you - Gogo Guardians</title><meta name="robots" content="noindex">
 <style>
 :root{--bg:#07091e;--ink:#f3e3bd;--gold:#f6d27a;--muted:#a8987a}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0%,#1d2150,#07091e 70%);color:var(--ink);font:17px/1.6 Georgia,serif;text-align:center;padding:24px 16px}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0%,#1d2150,#07091e 70%);color:var(--ink);font:17px/1.6 Georgia,serif;text-align:center;padding:24px 16px}
 .box{max-width:460px;width:100%}
 img{width:180px;height:auto;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 h1{color:var(--gold);font-size:36px;line-height:1.15;margin:18px 0 6px}
@@ -14,8 +14,10 @@ h1{color:var(--gold);font-size:36px;line-height:1.15;margin:18px 0 6px}
 .btn{display:block;background:#d4a537;color:#0d172b;font:800 18px system-ui,sans-serif;padding:15px 20px;border-radius:12px;text-decoration:none}
 .btn.alt{background:transparent;color:var(--gold);border:1.5px solid #d4a537}
 form{display:flex;gap:8px;justify-content:center;margin-top:10px}
-input{flex:1;max-width:240px;padding:12px;border-radius:10px;border:1px solid #9a6a1c;background:#0a0d24;color:var(--ink);font:700 16px system-ui;text-transform:uppercase}
+input{flex:1;min-width:0;max-width:240px;padding:12px;border-radius:10px;border:1px solid #9a6a1c;background:#0a0d24;color:var(--ink);font:700 16px system-ui;text-transform:uppercase}
 button{padding:12px 16px;border-radius:10px;border:0;background:#d4a537;color:#0d172b;font:800 16px system-ui;cursor:pointer}
+#ro{flex-direction:column;align-items:center;gap:10px}#ro p{margin:0;font:15px system-ui,sans-serif}#ro .row{display:flex;gap:8px;width:100%;justify-content:center}#roe{text-transform:none;font-weight:400}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
 .small{color:var(--muted);font:13px system-ui,sans-serif;margin-top:22px}
 .small a{color:var(--gold)}
 </style></head>
@@ -26,29 +28,39 @@ button{padding:12px 16px;border-radius:10px;border:0;background:#d4a537;color:#0
 <div id="codewrap" hidden><span class="code" id="code"></span></div>
 <p class="msg" id="msg" aria-live="polite"></p>
 <div class="btns" id="go" hidden>
-<a class="btn" href="/play/?open=book">Read the book</a>
-<a class="btn alt" href="/play/">Play the riddle game</a>
+<a class="btn" id="gb" href="/play/?open=book" data-t="Read the book">Read the book</a>
+<a class="btn alt" id="gr" href="/play/" data-t="Play the riddle game">Play the riddle game</a>
 </div>
 <form id="f" hidden><input id="in" type="text" autocomplete="off" placeholder="Gift code" aria-label="Gift code"><button type="submit">Open</button></form>
-<p class="small">Your gift code opens Gogo Guardians on up to 3 of your devices. Keep it for later. Nothing to download and nothing to sign up for.<br>Questions: <a href="mailto:admin@iddas.tech">admin@iddas.tech</a></p>
+<form id="ro" hidden><p>Opened on too many devices? Type the email you claimed it with.</p><div class="row"><input id="roe" type="email" autocomplete="email" placeholder="Your email" aria-label="Email you claimed the gift with"><button type="submit" id="rob">Open here</button></div></form>
+<p class="small">Your gift code opens Gogo Guardians on up to 5 of your devices. Keep it for later. Nothing to download and nothing to sign up for.<br>Questions: <a href="mailto:admin@iddas.tech">admin@iddas.tech</a></p>
 </div>
 <script>
 const GS='https://script.google.com/macros/s/AKfycbwqA1VJG6I0bxBLmsr0cd_okIm-n9G5QW_BHgnLbP3xryLFGm_Zb5sAnifrgrNFGIWGjg/exec';
 const $=id=>document.getElementById(id);
 function dev(){try{let d=localStorage.getItem('gg_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('gg_dev',d)}return d}catch(e){return 'x'+Date.now()}}
-function why(j){return j.why==='full'?'This gift code is already open on 3 devices. Write to admin@iddas.tech and we will help.':j.why==='net'?'Could not check the code right now. Please try again in a minute.':j.why==='disabled'?'This gift code is no longer active. Write to admin@iddas.tech and we will help.':'That gift code does not match. Check the card and try again.'}
+function why(j){return j.why==='full'?'This gift code is already open on 5 devices. To open it here instead, type the email you claimed it with below.':j.why==='net'?'Could not check the code right now. Please try again in a minute.':j.why==='disabled'?'This gift code is no longer active. Write to admin@iddas.tech and we will help.':'That gift code does not match. Check the card and try again.'}
+let busy=false,cur='';
+function lockGo(on){busy=on;['gb','gr'].forEach(id=>{const a=$(id);a.setAttribute('aria-disabled',on?'true':'false');a.textContent=on?'Opening...':a.dataset.t})}
+document.querySelectorAll('#go a').forEach(a=>a.addEventListener('click',e=>{if(busy)e.preventDefault()}));
+function opened(v){try{localStorage.setItem('gg_key',v);localStorage.setItem('gg_paid','1')}catch(e){}lockGo(false);$('ro').hidden=true;$('msg').className='msg';$('msg').textContent='Your gift is open on this device. Enjoy the adventure!';$('go').hidden=false;$('f').hidden=true;if(GO!=='book'&&window.GGLoad)GGLoad.hide();if(GO==='book')setTimeout(()=>location.href='/play/?open=book',900)}
 async function open_(raw){
  const v=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(v.length!==12){$('msg').className='msg err';$('msg').textContent='That gift code does not match. Check the card and try again.';$('f').hidden=false;return}
+ cur=v;lockGo(true);$('ro').hidden=true;
  $('code').textContent=v.slice(0,4)+'-'+v.slice(4,8)+'-'+v.slice(8);$('codewrap').hidden=false;
  $('msg').className='msg';$('msg').textContent='Opening your gift...';if(window.GGLoad)GGLoad.show(['Opening your gift...','Waking up Gogo...','Finding your book...']);
  let j;try{j=await fetch(GS+'?unlock='+encodeURIComponent(v)+'&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(e){j={ok:false,why:'net'}}
- if(j.ok){try{localStorage.setItem('gg_key',v);localStorage.setItem('gg_paid','1')}catch(e){}$('msg').textContent='Your gift is open on this device. Enjoy the adventure!';$('go').hidden=false;$('f').hidden=true;if(GO!=='book'&&window.GGLoad)GGLoad.hide();if(GO==='book')setTimeout(()=>location.href='/play/?open=book',900)}
- else{if(window.GGLoad)GGLoad.hide();$('msg').className='msg err';$('msg').textContent=why(j);$('f').hidden=false}
+ if(j.ok)opened(v);
+ else{if(window.GGLoad)GGLoad.hide();$('go').hidden=true;$('msg').className='msg err';$('msg').textContent=why(j);if(j.why==='full'){$('ro').hidden=false;$('roe').focus()}else $('f').hidden=false}
 }
 const q=new URLSearchParams(location.search).get('code');const GO=new URLSearchParams(location.search).get('go');
 try{history.replaceState(null,'',location.pathname)}catch(e){}
 if(q)open_(q);else $('f').hidden=false;
 $('f').onsubmit=e=>{e.preventDefault();open_($('in').value)};
+$('ro').onsubmit=async e=>{e.preventDefault();const em=$('roe').value.trim();if(!em||!cur)return;$('rob').disabled=true;$('msg').className='msg';$('msg').textContent='Checking your email...';
+ let j;try{j=await fetch(GS+'?reopen='+encodeURIComponent(cur)+'&email='+encodeURIComponent(em)+'&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(x){j={ok:false,why:'net'}}
+ $('rob').disabled=false;if(j.ok){opened(cur);return}
+ $('msg').className='msg err';$('msg').textContent=j.why==='email'?'That email does not match this gift code. Use the email the code was sent to.':j.why==='limit'?'This code has been moved to a new device too many times this month. Write to admin@iddas.tech and we will help.':j.why==='net'?'Could not check right now. Please try again in a minute.':'We could not open this code here. Write to admin@iddas.tech and we will help.'};
 </script>
 </body></html>
