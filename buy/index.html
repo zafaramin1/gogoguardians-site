@@ -30,6 +30,14 @@ h1{color:var(--gold);font-size:34px;line-height:1.15;margin:0 0 10px}
 .box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:28px;font:15px/1.6 system-ui,sans-serif}
 .box h2{color:var(--gold);font:700 19px Georgia,serif;margin:0 0 6px}
 .author{border-left:3px solid #d4a537;padding:8px 12px;margin:4px 0 14px;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:rgba(246,210,122,.06);border-radius:0 8px 8px 0}.author{display:flex;gap:12px;align-items:center}.author img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #d4a537;flex:none}.author b{color:var(--gold)}.author a{color:#e6bd62}
+.free{border:1.5px solid #7dffc4;border-radius:14px;padding:16px 18px;margin:18px 0 6px;background:rgba(125,255,196,.06);font:16px/1.5 system-ui,sans-serif}
+.free h2{color:#7dffc4;font:700 21px Georgia,serif;margin:0 0 4px}.free p{margin:0 0 10px}
+.free input[type=email]{width:100%;font:17px system-ui,sans-serif;padding:13px 14px;border-radius:10px;border:1.5px solid #d4a537;background:#fff7e6;color:#0d172b}
+.free label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted);margin:10px 0 0}.free label input{margin-top:3px;width:18px;height:18px;flex:none}
+.free button{width:100%;border:0;cursor:pointer;background:#7dffc4;color:#07091e;font:800 18px system-ui,sans-serif;padding:14px;border-radius:12px;margin-top:12px}
+.free .err{color:#ffb4a8;font-size:14px;margin-top:8px;min-height:1em}
+.free a.go{display:block;text-align:center;background:#7dffc4;color:#07091e;font:800 18px system-ui,sans-serif;padding:14px;border-radius:12px;text-decoration:none;margin:8px 0 14px}
+.share{display:flex;gap:8px;flex-wrap:wrap}.share button,.share a{flex:1 1 130px;text-align:center;background:transparent;color:var(--gold);border:1.5px solid #d4a537;font:700 15px system-ui,sans-serif;padding:11px;border-radius:10px;text-decoration:none;cursor:pointer;margin:0;width:auto}
 footer{margin-top:36px;text-align:center;font:13px system-ui,sans-serif;color:var(--muted)}footer a{color:var(--gold)}
 @media(max-width:680px){.hero{grid-template-columns:1fr;gap:16px}.hero img{max-width:130px;margin:0 auto;display:block}h1{font-size:26px}.lead{font-size:16px}.pics{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="/tips.css"><script src="/tips.js" defer></script></head>
@@ -54,9 +62,21 @@ footer{margin-top:36px;text-align:center;font:13px system-ui,sans-serif;color:va
 <p class="small">Christmas price: $11.99 through Dec 26 (regular $14.95), everything included.<br>One purchase, no subscription. Your own unlock code by email, for up to 3 family devices.<button type="button" class="qtip" aria-label="More about this">?</button><span class="qtip-body">A phone, a tablet and a computer is the usual mix. If you replace a device, the new one can take the place of the device you use least, once every 30 days.</span></p>
 <a class="btn" id="buy" href="/checkout/">Buy now · <s>$14.95</s> $11.99 through Dec 26</a>
 <p class="under">Not right for your family? Email us within 7 days for a full refund, no questions asked<button type="button" class="qtip" aria-label="More about this">?</button><span class="qtip-body">No questions asked. Once refunded, the unlock code stops working on every device. If the same email asks for a refund a second time, it can't buy again.</span> <a href="mailto:admin@iddas.tech">admin@iddas.tech</a></p>
+<div class="free" id="free">
+<div id="f1"><h2>Not sure yet? Try 3 chapters free</h2>
+<p>We'll email you the link so you can read it with your child tonight.</p>
+<form id="ff" novalidate><input id="fe" type="email" autocomplete="email" placeholder="Your email (a parent's)" aria-label="Your email">
+<label><input id="fc" type="checkbox"> I am a parent or guardian, and I agree to get the free chapters by email and a few short notes about Gogo Guardians. Unsubscribe anytime.</label>
+<button type="submit" id="fb">Send me the free chapters</button><div class="err" id="fx"></div></form></div>
+<div id="f2" hidden><h2>It's on its way. Check your email.</h2>
+<p>Or start reading right now:</p><a class="go" href="/read/">Read the 3 free chapters</a>
+<p><b style="color:var(--gold)">Know a family who would love this?</b> Send them your own link. It's free for them too.</p>
+<div class="share"><button type="button" id="sh">Share with a friend</button><a id="wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="cp">Copy link</button></div>
+<div class="err" id="cx" style="color:#7dffc4"></div></div>
+</div>
 <p class="under">Younger readers? <a href="/picture-book/">The 15-minute Read-Aloud Edition, $3.99</a></p>
 <div id="ggratings"></div><script src="/ratings.js" defer></script>
-<p class="under"><a href="/read/">Not sure yet? Read the first 3 chapters free.</a></p>
+
 </div></div>
 <div class="pics">
 <figure><img src="/promo/book-spread.jpg" alt="Chapter 1 of the illustrated book" width="1920" height="1080" loading="lazy"><figcaption>The illustrated book</figcaption></figure>
@@ -70,5 +90,30 @@ Kids never make an account or share anything, and we collect nothing from childr
 <script>
 // Keep a partner's key (?p=) on the Buy button so the sale is still credited to them.
 try{var k=new URLSearchParams(location.search).get('p');if(k&&/^[A-Za-z0-9_-]{3,40}$/.test(k))document.getElementById('buy').href='/checkout/?p='+encodeURIComponent(k);}catch(e){}
+</script>
+<script>
+const GS='https://script.google.com/macros/s/AKfycbwqA1VJG6I0bxBLmsr0cd_okIm-n9G5QW_BHgnLbP3xryLFGm_Zb5sAnifrgrNFGIWGjg/exec';
+const Q=new URLSearchParams(location.search);
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function dev(){let d=ls('gg_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());ls('gg_dev',d)}return d||'x'}
+const r0=(Q.get('ref')||'').replace(/[^a-z0-9]/g,'').slice(0,12);if(r0)ls('gg_refby',r0);
+const src=Q.get('gclid')||Q.get('gbraid')||Q.get('wbraid')?'ads':(Q.get('utm_source')||(r0?'friend':'')).replace(/[^a-zA-Z0-9_.-]/g,'').slice(0,40)||'direct';
+function done(id){const link='https://gogoguardians.com/buy/?ref='+id,msg='A free kids\' adventure we liked: the first 3 chapters of Gogo Guardians, for ages 7 to 13. ';
+ document.getElementById('f1').hidden=true;document.getElementById('f2').hidden=false;
+ document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg+link);
+ const cx=document.getElementById('cx');
+ document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(link);cx.textContent='Link copied.'}catch(e){cx.textContent=link}};
+ document.getElementById('sh').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Gogo Guardians',text:msg,url:link})}catch(e){}}else{document.getElementById('cp').click()}};}
+const mine=ls('gg_leadref');if(mine)done(mine);
+document.getElementById('ff').addEventListener('submit',async ev=>{ev.preventDefault();
+ const em=document.getElementById('fe').value.trim(),fx=document.getElementById('fx'),b=document.getElementById('fb');fx.textContent='';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){fx.textContent='Please check the email address.';return}
+ if(!document.getElementById('fc').checked){fx.textContent='Please tick the box so we can email you.';return}
+ b.disabled=true;b.textContent='Sending...';
+ let j;try{j=await fetch(GS+'?lead='+encodeURIComponent(em)+'&consent=1&src='+encodeURIComponent(src)+'&ref='+encodeURIComponent(ls('gg_refby')||'')+'&page=buy&dev='+encodeURIComponent(dev())).then(r=>r.json())}catch(e){j={ok:false,why:'net'}}
+ if(j&&j.ok){ls('gg_leadref',j.ref);try{gtag('event','generate_lead',{method:'free_chapters'})}catch(e){}done(j.ref);return}
+ b.disabled=false;b.textContent='Send me the free chapters';
+ fx.textContent=j&&j.why==='email'?'Please check the email address.':j&&j.why==='busy'?'Too many tries. Please wait a little and try again.':'Something went wrong. You can still read the free chapters here: ';
+ if(!(j&&(j.why==='email'||j.why==='busy'))){const a=document.createElement('a');a.href='/read/';a.textContent='Read now';a.style.color='#7dffc4';fx.appendChild(a)}});
 </script>
 </body></html>
